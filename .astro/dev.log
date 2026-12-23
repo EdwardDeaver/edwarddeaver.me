@@ -1,0 +1,32 @@
+{"message":"Generated 0ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Syncing content","label":"content","level":"info"}
+{"message":"Astro config changed","label":"content","level":"info"}
+{"message":"Clearing content store","label":"content","level":"info"}
+{"message":"Synced content","label":"content","level":"info"}
+{"message":"Re-optimizing dependencies because lockfile has changed","label":"vite","level":"info"}
+{"message":" astro  v7.5.2 ready in 622 ms\n┃ Local    http://localhost:4400/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"[200] / 258ms","label":null,"level":"info"}
+{"message":"[200] / 6ms","label":null,"level":"info"}
+{"message":"[200] /_image 148ms","label":null,"level":"info"}
+{"message":"[200] /_image 174ms","label":null,"level":"info"}
+{"message":"[200] /_image 177ms","label":null,"level":"info"}
+{"message":"[200] /_image 203ms","label":null,"level":"info"}
+{"message":"[200] /_image 206ms","label":null,"level":"info"}
+{"message":"dependencies optimized: astro/virtual-modules/transitions-events.js, astro/virtual-modules/transitions-router.js, astro/virtual-modules/transitions-swap-functions.js, astro/virtual-modules/transitions-types.js","label":"vite","level":"info"}
+{"message":"[200] /blog/exploring-webxr/ 802ms","label":null,"level":"info"}
+{"message":"[200] /_image 14ms","label":null,"level":"info"}
+{"message":"[200] /_image 72ms","label":null,"level":"info"}
+{"message":"[console.warn] [transitions]: all view transition animations, including fallback animation, are disabled as this device has the prefer-reduced-motion setting enabled.","label":"vite","level":"warn"}
+{"message":"[200] /_image 102ms","label":null,"level":"info"}
+{"message":"[200] /_image 17ms","label":null,"level":"info"}
+{"message":"[200] /blog/ 20ms","label":null,"level":"info"}
+{"message":"[404] /projects/ 19ms","label":null,"level":"info"}
+{"message":"[200] /blog/exploring-webxr/ 34ms","label":null,"level":"info"}
+{"message":"[200] /_image 86ms","label":null,"level":"info"}
+{"message":"[200] /_image 116ms","label":null,"level":"info"}
+{"message":"[200] /_image 10ms","label":null,"level":"info"}
+{"message":"[console.warn] [transitions]: all view transition animations, including fallback animation, are disabled as this device has the prefer-reduced-motion setting enabled.","label":"vite","level":"warn"}
+{"message":"[200] /_image 16ms","label":null,"level":"info"}
