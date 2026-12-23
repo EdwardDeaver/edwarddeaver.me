@@ -4,7 +4,7 @@ name: Deploy Astro site to Pages
 
 on:
   push:
-    branches: ["master", "test_new_site"]
+    branches: ["master"]
   workflow_dispatch:
 
 permissions:
