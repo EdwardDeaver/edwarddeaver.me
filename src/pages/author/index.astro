@@ -51,7 +51,7 @@ const sortedAuthors = allAuthors.sort((a, b) => authorCounts[b.data.title] - aut
     <div class="container">
       <div class="row gy-5 row-cols-2 sm:row-cols-3 lg:row-cols-4 justify-center">
         {sortedAuthors.map((author) => (
-          <a class="inline-block group text-center" href={"/author/" + slugify(author.slug)}>
+          <a class="inline-block group text-center" href={"/author/" + slugify(author.id)}>
             <AstroImage
               class="max-w-full transition-all duration-300 group-hover:opacity-75 h-20 sm:h-24 md:h-32 w-20 sm:w-24 md:w-32 rounded-clip mx-auto bg-white"
               src={author.data.image}
@@ -61,7 +61,7 @@ const sortedAuthors = allAuthors.sort((a, b) => authorCounts[b.data.title] - aut
             />
             
             <h4 class="text-dark mt-3 sm:mt-4 mb-1">{author.data.title}</h4>
-            <p class="font-medium mb-2 text-[#505050] dark:text-gray-dark">{author.data.subtitle}</p>
+            <p class="font-medium mb-2 text-gray dark:text-gray-dark">{author.data.subtitle}</p>
             <p class="text-sm mb-0 leading-tight"><span class="font-semibold">{authorCounts[author.data.title]}</span> Published posts</p>
           </a>
         ))}
@@ -70,8 +70,8 @@ const sortedAuthors = allAuthors.sort((a, b) => authorCounts[b.data.title] - aut
   </section>
   
   {recent_posts?.enable && (  
-    <section class="section-sm pb-0 bg-section">
-      <div class="container section-sm pb-0">
+    <section class="pb-16 md:pb-24 mt-10 bg-section">
+      <div class="container pt-12">
         <h2 class="section-title text-center">
           <span>{recent_posts.title}</span>
         </h2>

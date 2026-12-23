@@ -21,7 +21,7 @@
     "description": "Edward Deaver's portfolio and blog",
     "author": "Edward Deaver",
     "keywords": "interactiveart, creative coding, generative art, edward deaver, portfolio, blog",
-    "image": "https://qurno-astro.vercel.app/assets/ogimage.jpg"
+    "image": "/assets/author/edward-deaver.jpg"
   },
   "settings": {
     "homepage_post_count": 5,

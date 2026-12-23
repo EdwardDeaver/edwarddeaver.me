@@ -8,27 +8,45 @@ interface Props {
   keywords?: string;
   noindex?: boolean;
   canonical?: string;
+  /** Pre-serialized JSON-LD (see utils/seo.ts jsonLdGraph). */
+  jsonLd?: string;
+  /** Root-relative URL of a plain-markdown copy of this page, if any. */
+  markdownUrl?: string;
 }
 
 import { favicon, metadata } from "@config/site.config.json";
 import { ClientRouter } from "astro:transitions";
+import { shareImageUrl } from "@src/utils/seo";
 
-const { title, meta_title, description, author, image, keywords, noindex, canonical } = Astro.props;
+const { title, meta_title, description, author, image, keywords, noindex, canonical, jsonLd, markdownUrl } = Astro.props;
 
 const meta_page_title = meta_title ? meta_title : title ? title : metadata.title;
 const meta_description = description ? description : metadata.description;
-const og_image = image ? image : metadata.image;
+// Share image: the page's own image, else the site default (as a 1200x630
+// card). Local asset paths are resolved to absolute optimized URLs.
+const og_image =
+  (await shareImageUrl(image || undefined)) ??
+  (await shareImageUrl(metadata.image, true)) ??
+  metadata.image;
+
+// Default canonical: this page on the live domain, with a trailing slash to
+// match the sitemap (file URLs like /rss.xml keep their extension).
+const path = Astro.url.pathname;
+const canonicalPath = path.endsWith("/") || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
+const canonical_url = canonical || new URL(canonicalPath, Astro.site).href;
 
 import DeviceSizeIndicator from "@components/helpers/DeviceSizeIndicator.astro";
 import ThemeScript from "@components/helpers/ThemeScript.astro";
 import Footer from "@layouts/Footer.astro";
 import Header from "@layouts/Header.astro";
 
-// font
-import { AstroFont } from "astro-font";
+// fonts: self-hosted variable fonts (Latin subset is the only one most pages download)
+import "@fontsource-variable/newsreader/wght.css";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/inter/wght.css";
 
 // styles
-import "@styles/styles.scss";
+import "@styles/styles.css";
 ---
 
 <!DOCTYPE html>
@@ -37,29 +55,6 @@ import "@styles/styles.scss";
     <meta charset="UTF-8" />
     <ClientRouter />
     <ThemeScript />
-
-    <AstroFont
-      config={[
-        {
-          src: [],
-          name: "CreteRound",
-          preload: true,
-          display: "swap",
-          fallback: "serif",
-          cssVariable: "font-primary",
-          googleFontsURL: 'https://fonts.googleapis.com/css2?family=Crete+Round&display=swap'
-        },
-        {
-          src: [],
-          name: "WorkSans",
-          preload: true,
-          display: "swap",
-          fallback: "sans-serif",
-          cssVariable: "font-secondary",
-          googleFontsURL: 'https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..700&display=swap'
-        },
-      ]}
-    />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -71,8 +66,6 @@ import "@styles/styles.scss";
     <meta property="og:title" content={meta_page_title} />
     <meta property="og:description" content={meta_description} />
     <meta property="og:image" content={og_image} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:title" content={meta_page_title} />
     <meta name="twitter:image" content={og_image} />
@@ -81,12 +74,17 @@ import "@styles/styles.scss";
 
     <link rel="shortcut icon" href={favicon} type="image/x-icon" />
 
-    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
+    <link rel="canonical" href={canonical_url} />
+    <meta property="og:url" content={canonical_url} />
+    <link rel="alternate" type="application/rss+xml" title={metadata.title} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLM-readable site index" href="/llms.txt" />
+    {markdownUrl && <link rel="alternate" type="text/markdown" title="Markdown version" href={markdownUrl} />}
+    {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
   </head>
   <body class="flex flex-col min-h-screen">
     <Header />
-    <main class="pt-[5.25rem] sm:pt-24 lg:pt-[7.4rem]">
+    <main class="pt-16 lg:pt-[4.6rem]">
       <slot />
     </main>
     <Footer />

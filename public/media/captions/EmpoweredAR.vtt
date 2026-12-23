@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:01.030 --> 00:00:05.330
+Most people go about their daily lives without even
+considering how we learn about our surroundings.
+
+00:00:06.090 --> 00:00:09.160
+We wake up, take a look around, and
+start to move through the space.
+
+00:00:09.990 --> 00:00:11.990
+Those with vision impairment
+don't have this luxury.
+
+00:00:12.740 --> 00:00:16.440
+In familiar environments like their homes,
+they have a good mental map built based
+
+00:00:16.440 --> 00:00:18.180
+on their memory and control of the space.
+
+00:00:18.510 --> 00:00:23.160
+But once they enter a room for the first time,
+they have to build the map piece by tactile piece.
+
+00:00:23.160 --> 00:00:28.110
+They are forced to risk their safety at the cost
+of their confidence, simply to navigate spaces.
+
+00:00:29.770 --> 00:00:33.610
+Visually impaired people, or VIPs, who use
+a white cane have a binary relationship
+
+00:00:33.610 --> 00:00:35.110
+with the world around them.
+
+00:00:35.760 --> 00:00:39.040
+Through the cane, they can either detect
+an object or not, and it is severely
+
+00:00:39.040 --> 00:00:41.650
+limited to objects that have a
+direct connection to the ground.
+
+00:00:42.580 --> 00:00:46.720
+Anything that is wall-mounted, or low-hanging
+from above, introduces an ever-present
+
+00:00:46.720 --> 00:00:51.630
+unknown, causing constant stress and anxiety,
+and significantly lowering their quality of life.
+
+00:00:51.630 --> 00:00:56.470
+How can we give them additional methods of gathering
+data without taking away their current tools?
+
+00:00:57.100 --> 00:01:00.120
+What if we could project their reach
+further than just the length of their cane?
+
+00:01:00.640 --> 00:01:04.510
+We explored options to provide an auditory
+map, leaning on the brain's innate
+
+00:01:04.510 --> 00:01:06.190
+ability to spatially locate sounds.
+
+00:01:07.040 --> 00:01:10.480
+We were also very careful not to overload
+users with sounds, because they relied so
+
+00:01:10.480 --> 00:01:12.320
+heavily on environmental noises.
+
+00:01:13.220 --> 00:01:16.850
+Because the X-Reality hardware had
+limited binaural functionality, we decided
+
+00:01:16.850 --> 00:01:21.090
+instead to leverage its mesh-generating
+ability to allow users to continually scan
+
+00:01:21.090 --> 00:01:22.180
+their environment.
+
+00:01:23.560 --> 00:01:26.420
+Introducing the Empowered
+AR System, or EAR.
+
+00:01:26.940 --> 00:01:31.110
+The Empowered AR System constantly scans
+a 20-degree cone at a distance of 2 meters
+
+00:01:31.110 --> 00:01:32.690
+ahead of the wearer's path.
+
+00:01:32.690 --> 00:01:36.840
+This gives them advanced notice of an
+obstacle, and they have a choice whether to
+
+00:01:36.840 --> 00:01:38.380
+proceed or change directions.
+
+00:01:39.150 --> 00:01:42.830
+We carefully chose the sounds, such that
+they were calmly notified, and by varying
+
+00:01:42.830 --> 00:01:47.580
+the intervals between notes, provides a signal
+that directly correlates to their distance.
+
+00:01:53.840 --> 00:02:01.010
+As they approach an object, the EAR gives
+them an auditory ping so they can gauge
+
+00:02:01.010 --> 00:02:03.820
+distance without having to
+physically reach the obstacle.
+
+00:02:03.820 --> 00:02:07.620
+As they scan the nearby environment with
+their head, they can determine where their
+
+00:02:07.620 --> 00:02:09.720
+wall is, and which
+direction is clear space.
+
+00:02:10.120 --> 00:02:13.670
+Before they even reach potential dangers,
+they are able to smoothly navigate away
+
+00:02:13.670 --> 00:02:14.710
+from the obstacle.

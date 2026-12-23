@@ -38,14 +38,14 @@ const toc = buildToc(headings);
 ---
 
 {toc && toc.length > 0 && (
-  <nav class="toc fixed right-0 top-20 z-10">
+  <nav class="toc not-visible fixed right-0 top-20 z-10" aria-label="Table of contents">
     <div class="bg-white dark:bg-dark-dark rounded-s-lg">
       <ul class="grid gap-2 overflow-y-auto p-8">
         <li class="uppercase font-medium text-sm mb-4 opacity-65">In this article</li>
         {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
       </ul>
     </div>
-    <button class="toc-button" type="button">
+    <button class="toc-button" type="button" aria-label="Toggle table of contents" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256"><path d="M88,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H96A8,8,0,0,1,88,64Zm128,56H96a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H96a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM56,56H40a8,8,0,0,0,0,16H56a8,8,0,0,0,0-16Zm0,64H40a8,8,0,0,0,0,16H56a8,8,0,0,0,0-16Zm0,64H40a8,8,0,0,0,0,16H56a8,8,0,0,0,0-16Z"></path></svg>
     </button>
   </nav>
@@ -75,11 +75,9 @@ const toc = buildToc(headings);
       observer.observe(content);
     }
 
-    localStorage.getItem("tocVisible") === "false" && toc?.classList.add("not-visible");
-
     tocButton?.addEventListener("click", () => {
       toc?.classList.toggle("not-visible");
-      localStorage.setItem("tocVisible", toc?.classList.contains("not-visible") ? "false" : "true");
+      tocButton.setAttribute("aria-expanded", String(!toc?.classList.contains("not-visible")));
     });
   });
 </script>

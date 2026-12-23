@@ -24,7 +24,7 @@ const breadcrumbs = pathSegments.map((segment, index) => {
       </a>
     </li>
     {breadcrumbs.map((breadcrumb, index) => (
-      <li class={`relative before:content-['•'] before:text-black before:dark:text-white before:pr-[14px] ${index === breadcrumbs.length - 1 ? 'active' : ''}`} aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined}>
+      <li class={`relative before:content-['•'] before:text-black dark:before:text-white before:pr-[14px] ${index === breadcrumbs.length - 1 ? 'active' : ''}`} aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined}>
         {index === breadcrumbs.length - 1 ? (
           humanize(breadcrumb.name)
         ) : (

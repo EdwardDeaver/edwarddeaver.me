@@ -1,0 +1,341 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.330
+So, you have chosen to learn Pure Data.
+
+00:00:02.330 --> 00:00:05.470
+That is a fantastic life
+decision you have made.
+
+00:00:05.470 --> 00:00:10.210
+This video will cover basic topics
+to help you get started on using PD.
+
+00:00:10.210 --> 00:00:15.930
+In the next several videos, we will learn
+about sound synthesis and implement what
+
+00:00:15.930 --> 00:00:17.180
+we learn in PD.
+
+00:00:17.180 --> 00:00:23.440
+I'll be uploading separate videos on
+Additive Synth, Subtractive Synth, Envelope,
+
+00:00:23.440 --> 00:00:24.930
+and FM Synth.
+
+00:00:24.930 --> 00:00:27.810
+Alright, let's dive into the basics.
+
+00:00:27.810 --> 00:00:33.570
+Okay, first thing is to
+download PD from PureData.info.
+
+00:00:33.570 --> 00:00:35.520
+And don't worry, it's free.
+
+00:00:35.520 --> 00:00:41.410
+Once you have downloaded it, open up
+the app, go to File, and click New.
+
+00:00:41.410 --> 00:00:48.090
+And now, we have a blank canvas called Apatcher
+where we can create any sounds imaginable.
+
+00:00:48.090 --> 00:00:51.230
+But, let's not get too
+ahead of ourselves here.
+
+00:00:51.230 --> 00:00:55.360
+We need to learn how PD works
+before we can start making sounds.
+
+00:00:55.360 --> 00:00:59.090
+Let's begin by learning about Object.
+
+00:00:59.090 --> 00:01:04.410
+So, the way PD works is by
+connecting various objects together.
+
+00:01:04.410 --> 00:01:08.670
+One of the ways you can create
+a new object is by going to Put.
+
+00:01:08.670 --> 00:01:13.440
+Here, we see a bunch of frequently
+used objects and the shortcuts.
+
+00:01:13.440 --> 00:01:16.060
+It's worth memorizing these
+shortcuts, by the way.
+
+00:01:16.060 --> 00:01:21.630
+Click on Number, and then click anywhere
+on your patch to place the Number object.
+
+00:01:21.630 --> 00:01:26.430
+Right now, we're in Edit Mode, so
+we cannot interact with the object.
+
+00:01:26.430 --> 00:01:32.640
+In this mode, we can only move objects
+around and connect them via virtual cables.
+
+00:01:32.640 --> 00:01:37.280
+In order to switch into a mode where
+we can interact with our objects,
+
+00:01:37.280 --> 00:01:39.340
+simply press Command-E.
+
+00:01:39.340 --> 00:01:44.040
+Or, we can go to Edit and toggle
+between Edit Mode, like this.
+
+00:01:44.040 --> 00:01:49.540
+We can tell if we're in Edit Mode or not by
+checking the top of our patcher window next
+
+00:01:49.540 --> 00:01:50.970
+to the name of the patcher.
+
+00:01:50.970 --> 00:01:52.600
+Notice the difference?
+
+00:01:52.600 --> 00:01:56.500
+And now, we can click and
+hold on the Number object,
+
+00:01:56.500 --> 00:02:00.740
+and move the number up or down
+by moving our cursor up or down.
+
+00:02:00.740 --> 00:02:04.480
+But, what if we want to go from 0 to 3000?
+
+00:02:04.480 --> 00:02:08.660
+It would be painful to scroll
+up to such a high number, right?
+
+00:02:08.660 --> 00:02:13.920
+What we can do is click on the Number
+object, and type the number that we want.
+
+00:02:13.920 --> 00:02:19.330
+One crucial topic that we should
+cover is the concept of a bang.
+
+00:02:19.330 --> 00:02:23.330
+Think of it as a button, much
+like the one we use every day.
+
+00:02:23.330 --> 00:02:24.570
+When do we use a button?
+
+00:02:24.570 --> 00:02:26.790
+When we type on the keyboard?
+
+00:02:26.790 --> 00:02:31.010
+When we press the button on our game
+controller to make a character jump?
+
+00:02:31.010 --> 00:02:34.880
+Or, when we click on the side
+button of our phone to turn it on?
+
+00:02:34.880 --> 00:02:40.640
+In Pure Data, we can trigger or activate
+certain objects to do specific tasks
+
+00:02:40.640 --> 00:02:45.530
+by using a bang message, which can
+be outputted by a button object.
+
+00:02:45.530 --> 00:02:50.050
+Okay, similar to how we added
+a number object to the patch,
+
+00:02:50.050 --> 00:02:53.150
+let's add the button object. There.
+
+00:02:53.150 --> 00:02:56.670
+Right now, it's hard to
+see how it can be used.
+
+00:02:56.670 --> 00:03:01.310
+So, let's add more objects, and we'll
+eventually see the button in action.
+
+00:03:01.310 --> 00:03:04.130
+Let's next add a message object.
+
+00:03:04.130 --> 00:03:08.510
+This is another useful object, and
+we'll see it in action very soon.
+
+00:03:08.510 --> 00:03:12.410
+Okay, we can actually start
+patching these objects together.
+
+00:03:12.410 --> 00:03:16.770
+Make sure we're in edit mode and
+move these objects together, like so.
+
+00:03:16.770 --> 00:03:22.430
+Put the button object at the very
+top, message box underneath it,
+
+00:03:22.430 --> 00:03:25.370
+and the number box at the very bottom.
+
+00:03:25.370 --> 00:03:30.330
+Objects in Pure Data
+have Inlet and Outlet.
+
+00:03:30.330 --> 00:03:35.350
+Inlet is located at the top of the
+object, where it can receive an input,
+
+00:03:35.350 --> 00:03:37.630
+such as a number or a bang message.
+
+00:03:37.630 --> 00:03:41.620
+And Outlet is located at
+the bottom of the object.
+
+00:03:41.620 --> 00:03:45.630
+This is where the output
+of the object is sent out.
+
+00:03:45.630 --> 00:03:50.810
+For example, button object sends
+out a bang message from here.
+
+00:03:50.810 --> 00:03:55.930
+So, the direction of the signal
+flow goes from top to bottom.
+
+00:03:55.930 --> 00:03:59.930
+Bring your cursor to the
+bottom of the button object.
+
+00:03:59.930 --> 00:04:01.410
+This is the outlet.
+
+00:04:01.410 --> 00:04:05.660
+And when we see the cursor change
+to a circle, click and hold.
+
+00:04:05.660 --> 00:04:07.710
+Do we see the patch cable?
+
+00:04:07.710 --> 00:04:11.310
+Okay, move the cursor to the
+top of the message object.
+
+00:04:11.310 --> 00:04:14.920
+We see that the top left part
+of the object is thicker.
+
+00:04:14.920 --> 00:04:17.770
+That's the inlet where
+we can connect the cable.
+
+00:04:17.770 --> 00:04:22.780
+Bring the cursor there and once we see
+the cursor turn into a circle, let go.
+
+00:04:22.780 --> 00:04:26.970
+Now the button object and the
+message object are patched together.
+
+00:04:26.970 --> 00:04:32.380
+Now, connect the message object and
+the number object in a similar fashion.
+
+00:04:32.380 --> 00:04:37.810
+Does your patcher look like
+this? Fantastic. What's next?
+
+00:04:37.810 --> 00:04:39.190
+What do we make here?
+
+00:04:39.190 --> 00:04:44.960
+While still in edit mode, click on the
+message object and type your favorite number.
+
+00:04:44.960 --> 00:04:47.840
+Make sure it's not 3000 from earlier.
+
+00:04:47.840 --> 00:04:52.670
+And click any of the empty space of
+the patcher to confirm your number.
+
+00:04:52.670 --> 00:04:55.550
+Now, toggle out of the edit mode.
+
+00:04:55.550 --> 00:04:58.620
+But before we do anything,
+stop right there.
+
+00:04:58.620 --> 00:05:00.730
+Don't click on the button just yet.
+
+00:05:00.730 --> 00:05:04.510
+What do you think will happen when
+we click on the button object?
+
+00:05:04.510 --> 00:05:08.890
+By clicking on the button, it will
+send out a bang or trigger message
+
+00:05:08.890 --> 00:05:13.020
+to an object that it is connected
+to, which is the message object.
+
+00:05:13.020 --> 00:05:18.890
+Message object, when triggered, sends out
+whatever that is typed in it as the output.
+
+00:05:18.890 --> 00:05:25.360
+This outlet is connected to the number object,
+which can receive a number as an input.
+
+00:05:25.360 --> 00:05:32.090
+So, when we click the button, the number in the
+number object should change to our favorite number.
+
+00:05:32.090 --> 00:05:33.920
+Let's try it.
+
+00:05:33.920 --> 00:05:41.650
+And we were correct. Congratulations!
+
+00:05:41.650 --> 00:05:44.130
+We made our first ever PD patch.
+
+00:05:44.130 --> 00:05:47.100
+I know this wasn't the most
+exciting thing in the world.
+
+00:05:47.100 --> 00:05:51.930
+But, now that we know the basics, we
+can actually start making sounds next.
+
+00:05:51.930 --> 00:05:55.450
+But, I believe this was quite
+a lot of stuff to cover.
+
+00:05:55.450 --> 00:05:57.310
+So, let's call it a day.
+
+00:05:57.310 --> 00:06:02.860
+In the next video, we will start learning
+about synthesis basics and begin making
+
+00:06:02.860 --> 00:06:04.290
+sounds in pure data.
+
+00:06:04.290 --> 00:06:07.110
+See you in the next class. Bye.

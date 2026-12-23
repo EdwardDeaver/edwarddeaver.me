@@ -1,0 +1,62 @@
+---
+/* Writing list: topic tabs plus posts grouped by year. */
+import PageHeader from "@components/PageHeader.astro";
+import PostListItem from "@components/PostListItem.astro";
+import { topics, type TopicSlug } from "@src/utils/topics";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  /** Total number of posts in each topic, for the tab labels. */
+  counts: Record<TopicSlug | "all", number>;
+  activeTopic?: TopicSlug;
+  title: string;
+  description: string;
+}
+const { posts, counts, activeTopic, title, description } = Astro.props;
+
+const byYear = new Map<number, CollectionEntry<"blog">[]>();
+for (const post of posts) {
+  const year = post.data.date.getFullYear();
+  byYear.set(year, [...(byYear.get(year) ?? []), post]);
+}
+
+const tabs = [
+  { href: "/blog", label: "All", count: counts.all, active: !activeTopic },
+  ...(Object.keys(topics) as TopicSlug[]).map((slug) => ({
+    href: `/blog/topics/${slug}`,
+    label: topics[slug].label,
+    count: counts[slug],
+    active: activeTopic === slug,
+  })),
+];
+---
+
+<PageHeader title={title} description={description}>
+  <nav class="mt-8" aria-label="Topics">
+    <ul class="flex flex-wrap gap-2">
+      {tabs.map((tab) => (
+        <li>
+          <a class:list={["chip", { active: tab.active }]} href={tab.href} aria-current={tab.active ? "page" : undefined}>
+            {tab.label}
+            <span class="text-xs tabular-nums opacity-60">{tab.count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</PageHeader>
+
+<section class="pb-8">
+  <div class="container">
+    {[...byYear].map(([year, yearPosts]) => (
+      <div class="grid lg:grid-cols-[8rem_1fr] border-t border-dark dark:border-white/70">
+        <h2 class="font-secondary text-sm font-medium tabular-nums text-gray dark:text-gray-dark pt-7 mb-0 lg:sticky lg:top-24 self-start">{year}</h2>
+        <div class="[&>article:last-child]:border-b-0">
+          {yearPosts.map((post) => <PostListItem post={post} hideTopic={!!activeTopic} headingLevel="h3" />)}
+        </div>
+      </div>
+    ))}
+    <slot />
+  </div>
+</section>

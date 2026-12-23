@@ -29,14 +29,14 @@ const { title, metadata, featured_posts, recent_posts } : any = homePage?.data;
   image={metadata.image} 
   author={metadata.author} 
   keywords={metadata.keywords} 
-  noindex={metadata.noindex} 
+  noindex={true} 
   canonical={metadata.canonical}
 >
   {featured_posts?.enable && (
     <section class="pt-8 pb-12 sm:py-16 mb-4 md:mb-6">
       <div class="container">
         <div class="mb-8">
-          <p class="uppercase font-medium text-black dark:text-white flex-shrink-0">
+          <p class="uppercase font-medium text-black dark:text-white shrink-0">
             {featured_posts.title}
           </p>
         </div>
@@ -47,7 +47,8 @@ const { title, metadata, featured_posts, recent_posts } : any = homePage?.data;
               <BlogCardTwo
                 post={post}
                 allAuthors={allAuthors}
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
               />
             </div>
           ))}

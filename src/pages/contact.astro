@@ -27,7 +27,7 @@ const contact_info_title = await markdownify(contact_form.contact_info_title);
   noindex={metadata.noindex} 
   canonical={metadata.canonical}
 >
-  <PageHeader title={title} />
+  <PageHeader title="Let's talk" description="Collaborations, installations, civic tech, or a question about something I wrote — send a note." />
 
 	<section>
     <div class="container">
@@ -41,8 +41,8 @@ const contact_info_title = await markdownify(contact_form.contact_info_title);
             <h3 class="h5 mb-5" set:html={contact_info_title ?? ""} />
             <p class="mb-2 flex items-center gap-x-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5"></path><path d="M3 6l9 6l9 -6"></path><path d="M15 18h6"></path><path d="M18 15l3 3l-3 3"></path></svg>
-              <a class="underline hover:text-primary" href={`mailto:${contact_form.email_address}`}>
-                {contact_form.email_address}
+              <a class="underline hover:text-primary" href={`mailto:${contact_form.contact_email}`}>
+                {contact_form.contact_email}
               </a>
             </p>
           </div>
@@ -57,7 +57,7 @@ const contact_info_title = await markdownify(contact_form.contact_info_title);
             class="flex flex-col gap-5"
           >
             <textarea
-              class="w-full bg-white dark:bg-dark-dark rounded-lg p-4 border border-black/15 dark:border-[#3c4352] hover:border-primary"
+              class="w-full bg-paper dark:bg-dark-dark rounded-md p-4 border border-rule dark:border-rule-dark hover:border-dark/40 focus:border-dark dark:focus:border-white text-dark dark:text-white"
               placeholder="Ask question or just say Hi"
               rows="4"
               name="message"
@@ -66,7 +66,7 @@ const contact_info_title = await markdownify(contact_form.contact_info_title);
             
             <input
               type="email"
-              class="w-full bg-white dark:bg-dark-dark rounded-lg p-4 border border-black/15 dark:border-[#3c4352] hover:border-primary"
+              class="w-full bg-paper dark:bg-dark-dark rounded-md p-4 border border-rule dark:border-rule-dark hover:border-dark/40 focus:border-dark dark:focus:border-white text-dark dark:text-white"
               placeholder="Email address"
               name="email"
               required
@@ -74,7 +74,7 @@ const contact_info_title = await markdownify(contact_form.contact_info_title);
             
             <input
               type="text"
-              class="w-full bg-white dark:bg-dark-dark rounded-lg p-4 border border-black/15 dark:border-[#3c4352] hover:border-primary"
+              class="w-full bg-paper dark:bg-dark-dark rounded-md p-4 border border-rule dark:border-rule-dark hover:border-dark/40 focus:border-dark dark:focus:border-white text-dark dark:text-white"
               placeholder="Your name here"
               name="name"
               required

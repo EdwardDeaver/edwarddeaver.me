@@ -1,0 +1,93 @@
+body {
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  @apply text-gray dark:text-gray-dark bg-body dark:bg-body-dark text-[15px] md:text-base font-secondary;
+}
+p {
+  line-height: 1.75;
+}
+::selection {
+  @apply text-white bg-primary shadow-none;
+}
+:is(.dark *)::selection {
+  @apply bg-primary-dark;
+}
+:focus {
+  @apply outline-hidden;
+}
+
+
+/* default styles */
+.section {
+  @apply py-16 md:py-24;
+}
+.section-sm {
+  @apply py-12 sm:py-16 lg:py-20;
+}
+.section-title {
+  @apply relative mb-10 md:mb-14 text-[1.8rem] md:text-[2.05rem] lg:text-[2.3rem];
+  span {
+    @apply capitalize;
+  }
+}
+
+/* section heading with a rule and an optional link on the right */
+.section-head {
+  @apply flex items-end justify-between gap-6 border-b border-rule dark:border-rule-dark pb-4 mb-8 md:mb-10;
+  h2 {
+    @apply text-2xl md:text-[1.85rem] mb-0;
+  }
+}
+.arrow-link {
+  @apply inline-flex items-center gap-1.5 font-medium text-dark dark:text-white whitespace-nowrap;
+  svg {
+    @apply transition-transform duration-200;
+  }
+  &:hover {
+    @apply text-primary dark:text-primary-dark;
+    svg {
+      @apply translate-x-0.5;
+    }
+  }
+}
+
+/* button style */
+.btn {
+  @apply py-3 px-5 md:px-6 text-[15px] md:text-base rounded-md transition-all duration-200 relative z-10 overflow-hidden inline-flex items-center gap-2 font-medium;
+	&.btn-sm {
+    @apply py-2 px-4 text-sm;
+	}
+	&.btn-lg {
+    @apply py-3.5 px-7;
+	}
+	&.btn-primary {
+    @apply bg-dark text-white border border-dark dark:bg-white dark:text-dark dark:border-white;
+		&:hover,
+		&:active,
+		&:focus-visible {
+      @apply bg-primary border-primary text-white dark:bg-primary-dark dark:border-primary-dark dark:text-dark;
+		}
+	}
+	&.btn-outline-primary {
+		@apply border border-dark/20 dark:border-white/20 text-dark dark:text-white;
+		&:hover,
+		&:active,
+		&:focus-visible {
+			@apply border-dark dark:border-white text-dark dark:text-white;
+		}
+	}
+}
+
+/* small topic / tag chip */
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-rule dark:border-rule-dark px-3 py-1 text-sm font-medium text-dark dark:text-white transition-colors duration-200;
+}
+a.chip:hover,
+.chip.active {
+  @apply border-dark bg-dark text-white dark:border-white dark:bg-white dark:text-dark;
+}
+
+/* footer */
+footer {
+	@apply bg-paper dark:bg-[#0d0f11] border-t border-rule dark:border-rule-dark;
+}

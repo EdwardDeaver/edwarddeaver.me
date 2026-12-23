@@ -1,0 +1,58 @@
+---
+/**
+ * Self-hosted video shortcode (auto-imported into MDX).
+ *
+ *   <Video src="/media/clip.mp4" />
+ *   <Video src="/media/tiktok.mp4" aspect="9 / 16" poster="/media/tiktok.jpg" />
+ *
+ * Put video files in public/media/. The player hydrates when it scrolls into view.
+ * If public/media/<name>.av1.mp4 exists (see scripts/encode-av1.sh), it is served
+ * first, with the original MP4 as the fallback.
+ * If public/media/<name>.hevc.mp4 exists (e.g. a 4K HEVC copy next to a 1080p
+ * H.264 original), it is offered after AV1, on large screens only by default.
+ * If public/media/captions/<name>.vtt exists (see scripts/generate-captions.sh),
+ * it is added as an English captions track unless `captions` is passed.
+ */
+import { existsSync } from "node:fs";
+import VideoPlayer, { type Props as PlayerProps } from "./VideoPlayer";
+
+type Props = PlayerProps & { class?: string };
+
+const { class: className, ...props } = Astro.props;
+const av1Path = props.src.replace(/\.mp4$/, ".av1.mp4");
+const av1Src =
+  !props.av1Src && av1Path !== props.src && existsSync(`public${av1Path}`) ? av1Path : props.av1Src;
+const hevcPath = props.src.replace(/\.mp4$/, ".hevc.mp4");
+const hevcSrc =
+  !props.hevcSrc && hevcPath !== props.src && existsSync(`public${hevcPath}`) ? hevcPath : props.hevcSrc;
+const captionPath = props.src.replace(/^\/media\/(.+)\.mp4$/, "/media/captions/$1.vtt");
+const captions =
+  props.captions ??
+  (captionPath !== props.src && existsSync(`public${captionPath}`)
+    ? [{ src: captionPath, label: "English (auto-generated)", srcLang: "en" }]
+    : undefined);
+// Root-relative paths ("/media/x.mp4") are relative to the site root; prefix the
+// configured base so they still resolve when the site is served from a subpath.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = <T extends string | undefined>(url: T): T =>
+  (url && url.startsWith("/") && !url.startsWith("//") && !url.startsWith(`${base}/`)
+    ? `${base}${url}`
+    : url) as T;
+const vertical = (() => {
+  const [w, h] = (props.aspect ?? "16 / 9").split("/").map(Number);
+  return h > w;
+})();
+---
+
+<div class:list={["video-embed", { "video-embed--vertical": vertical }, className]}>
+  <VideoPlayer
+    client:visible
+    {...props}
+    src={withBase(props.src)}
+    poster={withBase(props.poster)}
+    thumbnails={withBase(props.thumbnails)}
+    av1Src={withBase(av1Src)}
+    hevcSrc={withBase(hevcSrc)}
+    captions={captions?.map((c) => ({ ...c, src: withBase(c.src) }))}
+  />
+</div>

@@ -18,6 +18,9 @@ export const markdownify = (content: string, div?: boolean) => {
   return div ? marked.parse(content) : marked.parseInline(content);
 };
 
+// Terms that should always be shown as acronyms ("xr" -> "XR").
+const acronyms = new Set(["ar", "vr", "xr", "mit", "nyc", "gis", "api", "led", "glsl", "midi", "ny", "ai", "ui", "ux"]);
+
 // humanize
 export const humanize = (content: string) => {
   return content
@@ -26,7 +29,8 @@ export const humanize = (content: string) => {
     .replace(/[-\s]+/g, " ")
     .replace(/^[a-z]/, function (m) {
       return m.toUpperCase();
-    });
+    })
+    .replace(/\b[A-Za-z]+\b/g, (word) => (acronyms.has(word.toLowerCase()) ? word.toUpperCase() : word));
 };
 
 // titleify

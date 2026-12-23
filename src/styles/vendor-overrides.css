@@ -1,0 +1,95 @@
+/*
+  Overrides for third-party component CSS (astro-embed, Expressive Code).
+  Their stylesheets are unlayered, and unlayered CSS beats anything inside a
+  cascade layer, so these overrides are imported without a layer too.
+*/
+.content {
+  /* astro embed */
+  lite-youtube {
+    @apply max-w-full;
+    & > .lty-playbtn {
+      @apply grayscale-0 hover:opacity-100 hover:scale-110 transition-all duration-300;
+    }
+  }
+  lite-vimeo {
+    @apply max-w-full;
+    & > .ltv-playbtn::before {
+      @apply transition-all duration-300 opacity-100 h-[4.2em] bg-[rgb(0,173,239)];
+    }
+    &:hover > .ltv-playbtn::before {
+      transform: translate3d(-50%, -50%, 0) scale(1.1);
+    }
+  }
+  /* Video.js player (Video.astro) */
+  .video-embed {
+    @apply max-w-full mb-6 overflow-hidden;
+    --media-border-radius: 0;
+    --media-video-border-radius: 0;
+    & .media-skin, & .media-container, & video, & .media-poster, & img { border-radius: 0; }
+    &.video-embed--vertical {
+      @apply max-w-[360px] mx-auto;
+    }
+  }
+  .link-preview {
+    @apply transition-all duration-300 hover:opacity-90 sm:flex-row! rounded-lg! bg-white dark:bg-dark-dark w-full! justify-between border border-primary/30 dark:border-primary-dark/15 shadow-sm;
+
+    .link-preview__description {
+      -webkit-line-clamp: 2;
+      padding-top: 10px;
+      display: inline-block;
+      line-height: 1.5;
+    }
+    .link-preview__content {
+      @apply p-6 sm:p-8;
+
+      & + img {
+        @apply rounded-none rounded-t-lg! sm:rounded-t-none! sm:rounded-r-lg! sm:w-[40%]! shrink-0;
+        margin: -1px !important;
+      }
+    }
+    a {
+      @apply text-black dark:text-white font-semibold no-underline hover:text-primary dark:hover:text-primary-dark hover:opacity-100 dark:hover:opacity-100 text-xl;
+    }
+  }
+
+  .expressive-code {
+    @apply relative;
+    code {
+      --ec-codeFontSize: 15px;
+    }
+
+    &::before {
+      @apply content-[""] absolute top-0 left-0 w-full h-7 bg-white/10 z-[9] rounded-t-lg;
+    }
+    .frame {
+      @apply shadow-none;
+      &:is(.has-title) {
+        .title {
+          --ec-frm-edActTabFg: #3cffa1;
+          @apply after:hidden bg-[#35373d]! ml-16! pt-px! pb-px! rounded-none!;
+        }
+      }
+      .feedback {
+        background-color: #0db067 !important;
+        &::after {
+          border-left-color: #0db067 !important;
+        }
+      }
+      &:not(:is(.has-title)) {
+        pre {
+          @apply pt-[26px];
+          &::after {
+            @apply content-[attr(data-language)] text-white absolute top-2 right-[10px] rounded-lg z-[9] text-xs uppercase;
+          }
+        }
+        .copy {
+          @apply mt-[36px];
+        }
+      }
+    }
+    code::before {
+      @apply content-[""] absolute top-[11px] left-[14px] w-2 h-2 bg-[#ff5652] z-10 rounded-full;
+      box-shadow: 13px 0 0 #ffb43c, 26px 0 0 #03c142;
+    }
+  }
+}

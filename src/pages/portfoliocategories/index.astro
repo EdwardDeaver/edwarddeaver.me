@@ -50,10 +50,10 @@ const { title, metadata, recent_posts } : any = tagPage?.data;
           <ul class="flex flex-wrap items-center justify-center gap-3">
             {allTags.map((tag) => (
               <li>
-                <a class="group bg-white dark:bg-dark-dark rounded-lg text-sm sm:text-base px-3 sm:px-5 py-2 sm:py-[10px] flex items-center gap-x-2 font-medium transition-all duration-200 hover:bg-primary dark:hover:bg-primary-dark hover:text-white" href={`/portfoliocategories/${slugify(tag)}`}>
+                <a class="chip" href={`/portfoliocategories/${slugify(tag)}`}>
                   {humanize(tag)}
                   {tagCounts[tag] > 1 && (
-                    <span class="-mr-px sm:mr-0 bg-primary dark:bg-primary-dark text-white rounded-full group-hover:bg-white group-hover:text-primary dark:group-hover:text-primary-dark h-5 w-5 inline-grid place-content-center text-xs font-semibold transition-all duration-200">{tagCounts[tag]}</span>
+                    <span class="text-xs tabular-nums opacity-60">{tagCounts[tag]}</span>
                   )}
                 </a>
               </li>
@@ -65,8 +65,8 @@ const { title, metadata, recent_posts } : any = tagPage?.data;
   </section>
   
   {recent_posts?.enable && (  
-    <section class="section-sm pb-0 bg-section">
-      <div class="container section-sm pb-0">
+    <section class="pb-16 md:pb-24 mt-10 bg-section">
+      <div class="container pt-12">
         <h2 class="section-title text-center">
           <span>{recent_posts.title}</span>
         </h2>

@@ -1,7 +1,7 @@
 ---
 date: 2020-01-31T05:00:00.000Z
 title: ' Making Of: Bachelors Capstone Project'
-description: aThe creation of my Computer Science Bachelors capstone using NodeJS, Raspberry
+description: The creation of my Computer Science Bachelors capstone using NodeJS, Raspberry
   Pi, Arduino, openFrameworks, and Processing.
 author: Edward Deaver
 categories:
@@ -37,11 +37,11 @@ Flow:
 
 1\.  Tweet at the bot this image: (Author @unsplash)
 
-<AstroImage src="assets/blog/stock-image-225x300-2.png" alt="Stock image of a building looking up" width={225} height={300} />
+<AstroImage src="assets/blog/stock-image-225x300-2.png" alt="Stock photo looking up a tall skyscraper with red, orange and glass facade panels" width={225} height={300} />
 
 2\. The program will download the image then start to analyze it:
 
-<AstroImage src="assets/blog/stockimagegrid-225x300-2.png" alt="That building with a grid on it" width={225} height={300} />
+<AstroImage src="assets/blog/stockimagegrid-225x300-2.png" alt="The same skyscraper photo divided into a 3 by 3 grid by magenta lines" width={225} height={300} />
 
 3\. Then find the dominant color of each box in the grid:
 
@@ -59,21 +59,21 @@ To get an API key for Twitter you need to apply, with a specific requirement tha
 
 By this point the project hardware solidified into using a Raspberry Pi 4 as the master device and using Arduinos as sensor interfaces over the USB. The Raspberry Pi would control Neopixel LEDs using a FadeCandy a Teensy based Neopixel control USB board (Edit from the future: unfortunately the FadeCandy platform does not exist anymore):
 
-<AstroImage src="assets/blog/Slide5.jpg" alt="Slide of the hardware" width={960} height={540} />
+<AstroImage src="assets/blog/Slide5.jpg" alt="Hardware slide: a Raspberry Pi 4 connects to an ESP8266 Arduino with an ultrasonic distance sensor and to a FadeCandy driving four NeoPixel strips" width={960} height={540} />
 
 The initial application that ran on the RB Pi 4 was made using [Processing](https://processing.org/) a Java-based creative coding framework. I eventually moved from this due to low FPS when reading from the serial input and writing to the FadeCandy. The Processing library for the FadeCandy works by establishing points on the canvas to sample colors from the canvas. Those colors are then sent via the Open Pixel Control library to the FadeCandy server then that sends its data to the FadeCandy.
 
-<AstroImage src="assets/blog/Slide6-1.jpg" alt="Software architecture " width={960} height={540} />
+<AstroImage src="assets/blog/Slide6-1.jpg" alt="Software slide: ESP8266s send data over USB to Processing Main, which feeds a Processing GUI window and Processing OPC, which sends to the FadeCandy server" width={960} height={540} />
 
 Example of distance sensor working:
 
-<Vimeo id="852516514" />
+<Video src="/media/vimeo-852516514.mp4" poster="/media/thumbnails/vimeo-852516514.jpg" />
 
 Using ultrasonic distance sensors controlled via Arduino, receiving data into Processing program and led mapping distance.
 
 In order to achieve my dream of a large led wall that still existed at this time I planned on moving the application to a Mac Mini and increasing the amount of FadeCandys to 3 and tripling the increasing the amount of NeoPixel strips to 24 strips. The FadeCandys can support 8 led strips. This did not happen.
 
-<AstroImage src="assets/blog/Slide11.jpg" alt="Hardware slide now using mac mini and multiple esp32 and 3 fadecandys " width={960} height={540} />
+<AstroImage src="assets/blog/Slide11.jpg" alt="Hardware slide now using mac mini and multiple esp32 and 3 fadecandys" width={960} height={540} />
 
 ### The Midterm to Final:
 
@@ -83,11 +83,11 @@ This began my journey from my comfortable Java world to C++. I started to remake
 
 Eventually, I was able to get to a point where I could control the position of boxes in openFrameworks (Mac) using 2 ultrasonic sensors as X / Y controllers.
 
-<Vimeo id="852517849" />
+<Video src="/media/vimeo-852517849.mp4" poster="/media/thumbnails/vimeo-852517849.jpg" aspect="8 / 5" />
 
 During this time I also tried to make a standby animation using time as a variable to create a smooth gradient. This resulted in \~200 rectangles per rectangle. This was not added to the final product.
 
-<Vimeo id="852518345" />
+<Video src="/media/vimeo-852518345.mp4" poster="/media/thumbnails/vimeo-852518345.jpg" aspect="8 / 5" />
 
 Time based animation of rectangles mapped to LEDs using openFrameworks. 
 
@@ -97,7 +97,7 @@ For the database I chose to go with AWS DynamoDB, a NoSQL database. I chose Dyna
 
 For the website I made NodeJS Express Post endpoint that used a internal SocketIO connection to send new data received from the Post request to the client. I also created a really smooth pulsating green light that updated when the data was received. I wanted to make the site to give another way for someone not able to visit the instillation.
 
-<Vimeo id="852519092" />
+<Video src="/media/vimeo-852519092.mp4" poster="/media/thumbnails/vimeo-852519092.jpg" aspect="160 / 79" />
 
 ### Final:
 
@@ -135,7 +135,7 @@ Wiring diagram:
 
 The wiring diagram for the installation is very simple. The power distribution for the WS2812 NeoPixel LED strips is in parallel and the data lines are run to the FadeCandy. The ESP8266s are connected to the Raspberry Pi via USB to Serial cables. The distance senor have a trigger and echo connections as well as power and ground connections.
 
-<AstroImage src="assets/blog/FINAL-Presentation.015.jpeg" alt="Here's alt text for this hardware wiring diagram: &#x22;Hardware wiring diagram showing connections between a Raspberry Pi, FadeCandy controller, ESP8266 modules, distance sensors, and WS2812 LED strips. The diagram includes a 5V 12A power supply connected to WAGO lever nuts for power distribution. Color-coded wiring shows power ground (blue), data ground (black), data positive (white), and power positive (red) connections. The Raspberry Pi connects to a FadeCandy board, which then connects to four separate WS2812 1-meter 60-LED strips. Two ESP8266 modules are shown connected to distance sensors. All components are interconnected through the WAGO terminal blocks for organized power and data distribution." width={960} height={540} />
+<AstroImage src="assets/blog/FINAL-Presentation.015.jpeg" alt="Hardware wiring diagram showing connections between a Raspberry Pi, FadeCandy controller, ESP8266 modules, distance sensors, and WS2812 LED strips. The diagram includes a 5V 12A power supply connected to WAGO lever nuts for power distribution. Color-coded wiring shows power ground (blue), data ground (black), data positive (white), and power positive (red) connections. The Raspberry Pi connects to a FadeCandy board, which then connects to four separate WS2812 1-meter 60-LED strips. Two ESP8266 modules are shown connected to distance sensors. All components are interconnected through the WAGO terminal blocks for organized power and data distribution." width={960} height={540} />
 
 The hardware wiring for the installation. the led strips are ran in parallel from a 5v 12a power supply. the data lines are connected to a fadecandy. the esp8266s are connected via usb to serial cables, and the distance sensors are connected to trigger and echo pins, and power / ground.
 

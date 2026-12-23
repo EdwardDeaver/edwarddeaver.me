@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.510 --> 00:00:02.460
+Hello Hectorverse!
+
+00:00:02.460 --> 00:00:07.120
+Arduino-based mini four-step sequencer that
+produce incredible music sounds which are
+
+00:00:07.120 --> 00:00:14.620
+controlled by 5 adjustable potentiometers and
+4 color LEDs for indicating each beat step.
+
+00:00:14.620 --> 00:00:20.760
+I hook up a small speaker directly to pin-out
+of Arduino without using audio amplifier.
+
+00:00:20.760 --> 00:00:50.550
+Just listen how this mini gadget works.
+
+00:00:50.550 --> 00:00:53.630
+Making mini four-step sequencer,
+you will need following stuff.
+
+00:00:53.630 --> 00:01:01.810
+I built a sequencer on Universal breadboard and
+Atmega328 or Arduino Nano is brain of this gadget.
+
+00:01:01.810 --> 00:01:08.210
+I love to work with Atmega chips and from LCSC
+I have purchased 10 pieces of Atmega328 which
+
+00:01:08.150 --> 00:01:11.110
+is same with Arduino Nano or Uno.
+
+00:01:11.110 --> 00:01:15.890
+For this project you can use your own
+DIY Arduino made with Atmega chips.
+
+00:01:15.890 --> 00:01:20.510
+You can order them online from LCSC,
+links will be in description below.
+
+00:01:20.510 --> 00:01:28.010
+Next, you will need five 100kohm
+potentiometers for tempo and four beat steps.
+
+00:01:28.010 --> 00:01:35.010
+One 10kohm potentiometer for volume, four
+resistors with 220 ohm resistance and
+
+00:01:35.010 --> 00:01:37.290
+four color LEDs.
+
+00:01:37.290 --> 00:01:40.520
+Resistor and LEDs are
+pretty cheap at LCSC.
+
+00:01:40.520 --> 00:01:42.300
+They come in packages of 50 pieces.
+
+00:01:42.300 --> 00:01:46.050
+Small, low power speaker
+is used for this project.
+
+00:01:46.050 --> 00:01:53.080
+All stuff, resistors, LEDs, potentiometers,
+Atmega chip are ordered from best online shop
+
+00:01:53.080 --> 00:01:56.740
+LCSC that provide worldwide
+shipping and fast delivery.
+
+00:01:56.740 --> 00:02:00.110
+Once again, all parts will
+be listed below with links.
+
+00:02:00.110 --> 00:02:05.390
+The circuit diagram and source code for programming
+the Atmega chip or Arduino you can find on this
+
+00:02:05.390 --> 00:02:06.460
+website.
+
+00:02:06.460 --> 00:02:10.970
+Link below and thanks a lot to this guy who
+shared this amazing project with all of us.
+
+00:02:10.970 --> 00:02:17.530
+The schematic is not very complicated, just LEDs
+are connected to four digital pins of Arduino.
+
+00:02:17.530 --> 00:02:23.370
+Also, five pots are connected on five
+analog inputs and on digital pin 13 is
+
+00:02:23.370 --> 00:02:24.800
+connected the speaker.
+
+00:02:24.800 --> 00:02:29.690
+The mini Arduino sequenter is finished
+and take a look how it turned out.
+
+00:02:29.690 --> 00:02:48.450
+Now I'm gonna power up and enjoy in my very
+interesting new gadget that produce music sounds.
+
+00:02:48.450 --> 00:03:14.750
+Hope you liked today's project, if so, please
+share it with your friends and hascribe for more.
+
+00:03:14.750 --> 00:03:15.860
+Thanks for watchin'.

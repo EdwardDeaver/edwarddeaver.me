@@ -28,7 +28,7 @@ Day 2 started bright and early at… 9 AM. We were all collectively dead from th
 
 We got breakfast and started project managing what we were going to do, and breaking up tasks.
 
-<Vimeo id="793695641" />
+<Video src="/media/vimeo-793695641.mp4" poster="/media/thumbnails/vimeo-793695641.jpg" />
 
 This was 10AM :)
 
@@ -40,33 +40,33 @@ To get started we split tasks up so we could all work asynchronously and come ba
 
 Here is a video discussing the idea:
 
-<Vimeo id="793696987" />
+<Video src="/media/vimeo-793696987.mp4" poster="/media/thumbnails/vimeo-793696987.jpg" />
 
 Discussing the idea.
 
 Mock up of the tactile glove:
 
-<AstroImage src="assets/blog/IMG_3562.png" alt="  Mock-up of the glove." width={1200} height={1600} caption="  Mock-up of the glove." />
+<AstroImage src="assets/blog/IMG_3562.png" alt="Hand-drawn pen sketch of the tactile glove mock-up: a wrist-mounted box with four knob buttons, an ESP32 and a parts list" width={1200} height={1600} caption="  Mock-up of the glove." />
 
 I started with getting our ultrasonic distance sensor working with the ESP32, this took longer than predicted. luckily we had the ones with timing crystals on them, never get the ones without them your data will be very messy (learned on my [Bachelors capstone project](https://edwarddeaver.me/portfolio/computer-science-bachelors-capstone/)). For next time, and for planning a project with extreme time constraints, I would give X number of minutes per task, and if they don’t get completed in that time frame cut them. This would work well for non-core parts of a project like which sensors you get working because your physical design can be adapted to the hardware. This would keep a high degree of stress at the beginning but could relieve some at the end because your vision gets automatically scoped.
 
-<AstroImage src="assets/blog/pmt-gantt-chart.png" alt="  Basically a Gantt chart and a stop watch. (credit: https://www.zoho.com/projects/project-management-tools.html) " width={1124} height={599} caption="  Basically a Gantt chart and a stop watch. (credit: https://www.zoho.com/projects/project-management-tools.html) " />
+<AstroImage src="assets/blog/pmt-gantt-chart.png" alt="Basically a Gantt chart and a stop watch. (credit: https://www.zoho.com/projects/project-management-tools.html)" width={1124} height={599} caption="  Basically a Gantt chart and a stop watch. (credit: https://www.zoho.com/projects/project-management-tools.html) " />
 
 Early on this day I set up our [GitHub repository](https://github.com/EdwardDeaver/MITRealityHack2023?ref=edwarddeaver.me) and used branching to maintain our separate code bases. This normally works well, except that there were game engine files in it. The process for adding game files is very manual and requires an extensive .gitignore that Whitt provided. For game design, [Plastic SCM](https://www.plasticscm.com?ref=edwarddeaver.me) or [Perforce](https://www.perforce.com?ref=edwarddeaver.me) Version Control Systems are typically used. None of us had a license for those, so Git it was.
 
-<AstroImage src="assets/blog/Screenshot-2023-01-28-at-9.50.07-PM.png" alt="  Our GitHub branches" width={1600} height={393} caption="  Our GitHub branches" />
+<AstroImage src="assets/blog/Screenshot-2023-01-28-at-9.50.07-PM.png" alt="GitHub list of the team's active branches, including whitt-unity-experience, controller_logic, JacobsBridgeCode and the merged edward-unity-sound-synth" width={1600} height={393} caption="  Our GitHub branches" />
 
 ### Software-defined vs firmware-defined data:
 
 Before diving into this let’s define those terms. Software in this instance will be any program running on our computers or Quest 2 device, generally running at the application layer ([OSI model layer 7](https://en.wikipedia.org/wiki/OSI_model?ref=edwarddeaver.me)).  Firmware is the code running on the ESP32 allowing it to interface with the hardware (OSI model layer 1 - Physical Layer).
 
-<AstroImage src="assets/blog/computer-network-osi-model-layers.png" alt="  OSI Model (Credit: https://www.geeksforgeeks.org/layers-of-osi-model/)" height={781} width={638} caption="  OSI Model (Credit: https://www.geeksforgeeks.org/layers-of-osi-model/)" />
+<AstroImage src="assets/blog/computer-network-osi-model-layers.png" alt="OSI Model (Credit: https://www.geeksforgeeks.org/layers-of-osi-model/)" height={781} width={638} caption="  OSI Model (Credit: https://www.geeksforgeeks.org/layers-of-osi-model/)" />
 
 When getting sensors to work on the ESP32 or any microcontroller for that matter you’ll have digital vs analog inputs. The ESP32 has 18 Analog to Digital Converter pins with a 12-bit resolution, so a minimum of 0 to a maximum of 4096 (if you were using an Arduino Uno that max would be 1024 because it is an 8-bit device). So this means our potentiometer values would be in that 0-4096 range. Our ultrasonic would not be, it works by counting digital pulses. Our buttons would also not be as they operate as either high or low, 1 or 0. You have a choice in dealing with this data getting it raw and offloading it, doing some clean up and sending it, or producing finalized analysis on it ( lots if else statements to send discrete commands). These approaches all have trade offs: speed vs clean data, clean data vs flexibility of interpretation of that data, speed vs system responsiveness (remember you only have 2 cores - even with an [RTOS](https://en.wikipedia.org/wiki/Real-time_operating_system?ref=edwarddeaver.me) you'll have trade offs).
 
 Initially, we discussed the actual values that the ESP32 would send out to address this. You can do processing on the device itself but then you eventually can run into constraints of processing speed and we are working with a system that needs to be responsive as possible so the hardware should be dumb and just offload data quickly. I pushed for going for a software-defined route for our data instead of interpreting it on the ESP32 to give us more flexibility. This can be compared to [MIDI](https://en.wikipedia.org/wiki/MIDI?ref=edwarddeaver.me) controllers controlling a software synth. The controller is just sending its raw values over predefined protocol standard and then you are left to deal with it in software.
 
-<AstroImage src="assets/blog/doc-esp32-pinout-reference-wroom-devkit.png" alt="  ESP32-WROOM-32 pinout." width={1384} height={675} caption="  ESP32-WROOM-32 pinout." />
+<AstroImage src="assets/blog/doc-esp32-pinout-reference-wroom-devkit.png" alt="ESP32-WROOM-32 pinout." width={1384} height={675} caption="  ESP32-WROOM-32 pinout." />
 
 Let’s pop out of hardware land and jump to Bluetooth land in Unity:
 
@@ -74,7 +74,7 @@ Let’s pop out of hardware land and jump to Bluetooth land in Unity:
 
 This is where we would come to meet Aubrey and Lucas (I'm trying to link new people in the story as we go along but I might forget).  I wasn't very involved with getting Singularity up and running, I just knew it took a long time. According to Whitt, "So with the singularity it was supposed to be pretty simple and the delay was from not being able to see why it wasn't working. It was a bit of blind testing but we ended getting it to work by ignoring their instructions on making a custom script with their library and just modified a script they supplied on a prefab that came with the package"
 
-<Vimeo id="793547344" />
+<Video src="/media/vimeo-793547344.mp4" poster="/media/thumbnails/vimeo-793547344.jpg" />
 
 An ESP32 was sending Bluetooth data, and Whitt and Lucas were debugging it. 7 pm Friday night.
 
@@ -184,7 +184,7 @@ If you are interested in this stuff but also want to go lower check out the [Ele
 
 This is a demo of me controlling the synth in C#:
 
-<Vimeo id="793692233" />
+<Video src="/media/vimeo-793692233.mp4" poster="/media/thumbnails/vimeo-793692233.jpg" aspect="277 / 180" />
 
 Video of theremin in Unity.
 
@@ -279,11 +279,11 @@ Also talked to the other teams around us like [Hong](https://www.linkedin.com/in
 
 There was a nice social.
 
-<Vimeo id="793694481" />
+<Video src="/media/vimeo-793694481.mp4" poster="/media/thumbnails/vimeo-793694481.jpg" />
 
 Walking back the hotel I saw this sticker that said Lorem Ipsum (trust me, that's what this blurry photo says). This is the nerdiest sticker I've ever seen.
 
-<AstroImage src="assets/blog/IMG_3509--3-.png" alt="  Lorum ipsum sticker" width={865} height={1153} caption="  Lorum ipsum sticker" />
+<AstroImage src="assets/blog/IMG_3509--3-.png" alt="Blurry night shot of a “Lorem Ipsum” sticker on a gray metal utility box below an electric meter" width={865} height={1153} caption="  Lorum ipsum sticker" />
 
 ## Saturday, January 14th - Day 3
 
@@ -295,11 +295,11 @@ Good morning...On the walk through the park I saw this. I don't know what sport 
 
 Check out this demolition:
 
-<Vimeo id="793720083" />
+<Video src="/media/vimeo-793720083.mp4" poster="/media/thumbnails/vimeo-793720083.jpg" />
 
 Today Jim came with the toys and in his Santa bag of gifts was a Guitar Hero controller. Upon seeing it we scrapped the glove idea and went into re-using the the controller, and participated in the [Circular Economy.](https://ellenmacarthurfoundation.org/topics/circular-economy-introduction/overview?ref=edwarddeaver.me)
 
-<AstroImage src="assets/blog/IMG_3530.jpeg" width={1600} height={2133} alt="  Internals of a guitar hero controller. Much simpler than modern electronics. " caption="  Internals of a guitar hero controller. Much simpler than modern electronics. " />
+<AstroImage src="assets/blog/IMG_3530.jpeg" width={1600} height={2133} alt="Internals of a guitar hero controller. Much simpler than modern electronics." caption="  Internals of a guitar hero controller. Much simpler than modern electronics. " />
 
 Internals of a guitar hero controller. Much simpler than modern electronics.
 
@@ -308,28 +308,28 @@ Dana continued on working on sensors, Jacob worked on getting Unity parsing the 
 At some point we went for a walk:
 
 <div class="gallery">
-  <AstroImage src="/assets/blog/IMG_3518.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3518.jpeg" alt="Crosswalk along Memorial Drive in Cambridge with the Boston skyline across the Charles River under gray skies" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3519.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3519.jpeg" alt="Boston skyline across the Charles River from the Cambridge riverwalk, with small sailboats docked behind a green railing" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3520.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3520.jpeg" alt="Green railing curving along the Charles River with Back Bay towers on the far shore on an overcast day" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3521.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3521.jpeg" alt="Prudential Tower and the Back Bay skyline reflected in the calm Charles River, seen over a green railing" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3522.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3522.jpeg" alt="Panorama of the Charles River and Boston skyline with a dock of small boats on the right" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3523.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3523.jpeg" alt="MIT courtyard with bare trees, a picnic table and a large black abstract sculpture in front of a tall concrete tower" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3524.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3524.jpeg" alt="Columned limestone MIT building with wide stone steps, framed by bare winter trees" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/IMG_3527.jpeg" alt="MIT and Boston" width={970} height={500} />
+  <AstroImage src="/assets/blog/IMG_3527.jpeg" alt="Edward Deaver smiling in a knit hat with braided tassels and a gray jacket, the Charles River and Boston skyline behind him" width={970} height={500} />
 </div>
 
 You can see Boston across the river, MIT, MIT and then me.
 
 Thank you to Aubrey for the MIT history: this signature in lights, "The End of Signature, Agnieszka Kurant used artificial intelligence to create two different collective signatures realized as monumental light sculptures adorning the facades of two new buildings in Kendall Square" [(learn more](https://listart.mit.edu/art-artists/end-signature-2021-2022?ref=edwarddeaver.me)):
 
-<AstroImage src="assets/blog/IMG_3528-1.jpeg" width={1600} height={1200} alt="  Photo of the signature ^ " caption="  Photo of the signature ^ " />
+<AstroImage src="assets/blog/IMG_3528-1.jpeg" width={1600} height={1200} alt="Glass Kendall Square buildings with a glowing cursive signature light installation on one facade, above a parking lot" caption="  Photo of the signature ^ " />
 
 The afternoon turned into [integration hell,](https://innoroo.com/blog/2018/03/19/integration-hell-glossary/?ref=edwarddeaver.me) trying to merge my project into Whitt's, and Jacob's into Whitt's. Also, Yash and Dana had the task of switching from hand glove hardware and sensors to repurposing the guitar.
 
@@ -339,26 +339,26 @@ I want to pause here and say without our mentors and friends we could not have c
 
 This is a short video showing Dana and Jacob talking about JSON in Unity:
 
-<Vimeo id="793723809" />
+<Video src="/media/vimeo-793723809.mp4" hevcMedia="all" poster="/media/thumbnails/vimeo-793723809.jpg" />
 
 This is a short video showing Dana and Jacob talking about JSON over Bluetooth in Unity.
 
 Integrating my code with Whitt's:
 
-<AstroImage src="assets/blog/IMG_3535.jpeg" alt="Edward and Whitt integrating Csound code. " width={1600} height={1200} caption="  Edward and Whitt integrating Csound code. " />
+<AstroImage src="assets/blog/IMG_3535.jpeg" alt="Edward and Whitt integrating Csound code." width={1600} height={1200} caption="  Edward and Whitt integrating Csound code. " />
 
 ## Saturday, January 14th - Day 4:
 
 T-12 hours till judging. Feeling like a train on fire (thanks to stable diffusion for making that).
 
-<AstroImage src="assets/blog/trainonfirestablediffusion.jpeg" width={512} height={512} alt="Burning train car going fast on the tracks. " caption="Burning train car going fast on the tracks. " />
+<AstroImage src="assets/blog/trainonfirestablediffusion.jpeg" width={512} height={512} alt="Burning train car going fast on the tracks." caption="Burning train car going fast on the tracks. " />
 
 Wore the MIT Reality Hack shirt for the final day / judging.
 
 <div class="gallery">
-  <AstroImage src="/assets/blog/cropped-selfie.webp" alt="me" width={970} height={500} />
+  <AstroImage src="/assets/blog/cropped-selfie.webp" alt="Edward Deaver taking a mirror selfie in the red MIT Reality Hack 2023 T-shirt" width={970} height={500} />
 
-  <AstroImage src="/assets/blog/cropped-back-selfie.webp" alt="back" width={970} height={500} />
+  <AstroImage src="/assets/blog/cropped-back-selfie.webp" alt="Mirror selfie of the back of the red MIT Reality Hack shirt, printed with 2023 sponsor logos like TikTok, Snapdragon Spaces and Dolby.io" width={970} height={500} />
 </div>
 
 Today was a race against the clock.
@@ -367,14 +367,14 @@ Whitt would eventually hardcode the device name into it to bypass the UI breakin
 
 When my part was done, I started work on our DevPost and compiling video for the video. Dana wrote the voice over, and I recorded it and edited it. That was fun to crank out a video in a hour.
 
-<YouTube id="es4Zc46btho" />
+<Video src="/media/youtube-es4Zc46btho.mp4" poster="/media/thumbnails/youtube-es4Zc46btho.jpg" />
 
 It working:
 
-<YouTube id="EnQNOCDVHaA" />
+<Video src="/media/youtube-EnQNOCDVHaA.mp4" poster="/media/thumbnails/youtube-EnQNOCDVHaA.jpg" />
 
 Final thoughts: my team was simply amazing.
 
 The next post will be the last in this series talking about the judging process and the public expo (lots of photos for both).
 
-<AstroImage src="assets/blog/IMG_3553--1-.jpeg" alt="  Check out this bunny Dana made from duct tape!" width={1600} height={1200} caption="  Check out this bunny Dana made from duct tape!" />
+<AstroImage src="assets/blog/IMG_3553--1-.jpeg" alt="Check out this bunny Dana made from duct tape!" width={1600} height={1200} caption="  Check out this bunny Dana made from duct tape!" />

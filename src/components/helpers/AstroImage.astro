@@ -16,6 +16,9 @@ interface Props {
   caption?: string;
   widths?: number[];
   sizes?: string;
+  fetchpriority?: "high" | "low" | "auto";
+  position?: string;
+  densities?: number[];
 }
 
 // Define type for Image component props
@@ -31,6 +34,9 @@ type ImageProps = {
   style?: Record<string, string>;
   widths?: number[];
   sizes?: string;
+  position?: string;
+  fetchpriority?: "high" | "low" | "auto";
+  densities?: number[];
 };
 
 const {
@@ -46,6 +52,9 @@ const {
   caption,
   widths,
   sizes,
+  fetchpriority,
+  position,
+  densities,
 } = Astro.props;
 
 // Helper function to normalize the source path
@@ -85,18 +94,39 @@ if (format) imageProps.format = format;
 if (style) imageProps.style = style;
 if (widths) imageProps.widths = widths;
 if (sizes) imageProps.sizes = sizes;
+// Large in-content images (MDX) default to a responsive srcset sized for the
+// post column (~776px max) so phones don't download the full original.
+// The first such in-content image on a page is usually above the fold on
+// mobile (often the LCP element), so load it eagerly with high priority
+// unless the caller chose a loading strategy. Astro.locals is per-page.
+const locals = Astro.locals as { firstContentImageDone?: boolean };
+if (!widths && !densities && !loading && width > 800 && !locals.firstContentImageDone) {
+  locals.firstContentImageDone = true;
+  imageProps.loading = "eager";
+  if (!fetchpriority) imageProps.fetchpriority = "high";
+}
+if (!widths && !densities && width > 800) {
+  imageProps.widths = [400, 800, 1200, 1600].filter((w) => w < width).concat(width > 1600 ? [] : [width]);
+  imageProps.sizes = sizes ?? "(max-width: 1023px) calc(100vw - 24px), 776px";
+}
+if (fetchpriority) imageProps.fetchpriority = fetchpriority;
+// Square crops (avatars, profile photos) of portrait shots keep the head in
+// frame by anchoring to the top unless a position is given.
+if (position) imageProps.position = position;
+else if (width === height) imageProps.position = "top";
+if (densities && !widths) imageProps.densities = densities;
 ---
 
 {
   caption ? (
     <figure class="image-container">
-      <Image {...imageProps} />
+      <Image {...(imageProps as any)} />
       <figcaption 
-        class="text-gray-500 text-center mt-2" 
+        class=" text-center mt-2" 
         set:html={markdownify(caption)}
       />
     </figure>
   ) : (
-    <Image {...imageProps} />
+    <Image {...(imageProps as any)} />
   )
 }

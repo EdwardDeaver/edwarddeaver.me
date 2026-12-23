@@ -1,12 +1,12 @@
 ---
-import Breadcrumb from "@components/Breadcrumb.astro";
-
 interface Props {
-	title: string;
+  title: string;
+  /** Intro paragraph under the title. */
+  description?: string;
   class?: string;
 }
 
-const { title, class: className } = Astro.props;
+const { title, description, class: className } = Astro.props;
 ---
 <!-- Google tag (gtag.js) -->
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-TGJZC3FZMX"></script>
@@ -18,15 +18,12 @@ const { title, class: className } = Astro.props;
   gtag('config', 'G-TGJZC3FZMX');
 </script>
 
-<section class={`pb-14 sm:pb-16 lg:pb-20 pt-12 lg:pt-16 ${className}`}>
+<section class:list={["pt-12 md:pt-20 pb-10 md:pb-14", className]}>
   <div class="container">
-    <div class="row">
-      <div class="col-lg-12 text-center">
-        <h1 class="section-title !text-3xl md:!text-[2.2rem] lg:!text-[2.5rem] mb-3">
-          <span>{title}</span>
-        </h1>
-        <Breadcrumb />
-      </div>
+    <div class="max-w-3xl">
+      <h1 class="first-letter:uppercase mb-0">{title}</h1>
+      {description && <p class="mt-5 mb-0 text-lg md:text-xl text-gray dark:text-gray-dark text-pretty">{description}</p>}
+      <slot />
     </div>
   </div>
 </section>

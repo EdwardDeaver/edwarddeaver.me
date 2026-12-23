@@ -5,12 +5,11 @@ const { title, postSlug } = Astro.props;
 const pageUrl = `${baseURL}${postSlug}`
 ---
 
-<div class="flex lg:flex-col items-center gap-1 w-fit mt-2 sticky top-20">
-  <p class="lg:text-sm lg:font-medium lg:mb-2 mr-2 lg:mr-0">
-    Share<span class="lg:hidden">:</span>
-  </p>
+<div class="flex items-center gap-2 w-fit">
+  <p class="label mb-0 mr-2">Share</p>
   <a
-    class="h-10 w-10 rounded-clip grid place-content-center text-black/60 bg-black/10 dark:bg-white/10 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-all relative z-10 after:content-[''] after:h-full after:w-full after:bg-body dark:after:bg-body-dark after:-z-10 after:absolute after:scale-95 after:rounded-clip after:transition-all hover:after:opacity-0"
+    class="h-9 w-9 grid place-content-center rounded-full border border-rule dark:border-rule-dark text-gray dark:text-gray-dark hover:text-dark hover:border-dark dark:hover:text-white dark:hover:border-white transition-colors"
+    aria-label="Share on X"
     href={`https://twitter.com/intent/tweet?text=${title}&url=${pageUrl}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -19,7 +18,8 @@ const pageUrl = `${baseURL}${postSlug}`
   </a>
   
   <a
-    class="h-10 w-10 rounded-clip grid place-content-center text-black/60 bg-black/10 dark:bg-white/10 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-all relative z-10 after:content-[''] after:h-full after:w-full after:bg-body dark:after:bg-body-dark after:-z-10 after:absolute after:scale-95 after:rounded-clip after:transition-all hover:after:opacity-0"
+    class="h-9 w-9 grid place-content-center rounded-full border border-rule dark:border-rule-dark text-gray dark:text-gray-dark hover:text-dark hover:border-dark dark:hover:text-white dark:hover:border-white transition-colors"
+    aria-label="Share on Facebook"
     href={`https://www.facebook.com/sharer.php?u=${pageUrl}&quote=${title}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -28,7 +28,8 @@ const pageUrl = `${baseURL}${postSlug}`
   </a>
   
   <a
-    class="h-10 w-10 rounded-clip grid place-content-center text-black/60 bg-black/10 dark:bg-white/10 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-all relative z-10 after:content-[''] after:h-full after:w-full after:bg-body dark:after:bg-body-dark after:-z-10 after:absolute after:scale-95 after:rounded-clip after:transition-all hover:after:opacity-0"
+    class="h-9 w-9 grid place-content-center rounded-full border border-rule dark:border-rule-dark text-gray dark:text-gray-dark hover:text-dark hover:border-dark dark:hover:text-white dark:hover:border-white transition-colors"
+    aria-label="Share on LinkedIn"
     href={`https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -37,7 +38,8 @@ const pageUrl = `${baseURL}${postSlug}`
   </a>
   
   <a
-    class="h-10 w-10 rounded-clip grid place-content-center text-black/60 bg-black/10 dark:bg-white/10 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-all relative z-10 after:content-[''] after:h-full after:w-full after:bg-body dark:after:bg-body-dark after:-z-10 after:absolute after:scale-95 after:rounded-clip after:transition-all hover:after:opacity-0"
+    class="h-9 w-9 grid place-content-center rounded-full border border-rule dark:border-rule-dark text-gray dark:text-gray-dark hover:text-dark hover:border-dark dark:hover:text-white dark:hover:border-white transition-colors"
+    aria-label="Share on Reddit"
     href={`https://www.reddit.com/submit?url=${pageUrl}`}
     target="_blank"
     rel="noopener noreferrer"
@@ -46,7 +48,8 @@ const pageUrl = `${baseURL}${postSlug}`
   </a>
   
   <a
-    class="h-10 w-10 rounded-clip grid place-content-center text-black/60 bg-black/10 dark:bg-white/10 hover:bg-primary dark:hover:bg-primary-dark hover:text-white transition-all relative z-10 after:content-[''] after:h-full after:w-full after:bg-body dark:after:bg-body-dark after:-z-10 after:absolute after:scale-95 after:rounded-clip after:transition-all hover:after:opacity-0"
+    class="h-9 w-9 grid place-content-center rounded-full border border-rule dark:border-rule-dark text-gray dark:text-gray-dark hover:text-dark hover:border-dark dark:hover:text-white dark:hover:border-white transition-colors"
+    aria-label="Share on Pinterest"
     href={`https://www.pinterest.com/pin/create/button/?&text=${title}&url=${pageUrl}&description=${title}`}
     target="_blank"
     rel="noopener noreferrer"

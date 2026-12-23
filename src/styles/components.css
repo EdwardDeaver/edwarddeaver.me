@@ -1,0 +1,228 @@
+/* form autofill style reset */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000;
+  -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+  &:is(.dark *) {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0px 1000px #000 inset;
+  }
+}
+
+/* table of contents */
+.toc {
+  @apply w-0 transition-all duration-300;
+  & > div {
+    @apply transition-transform overflow-clip scale-x-0 origin-right;
+    & > ul {
+      @apply opacity-0 transition-opacity duration-300 delay-100;
+    }
+  }
+  &.active {
+    @apply w-auto max-w-60;
+  }
+  &.active > div,
+  &.active > div > ul {
+    @apply opacity-100 scale-x-100;
+  }
+
+  & .toc-button {
+    @apply absolute top-3 -left-14 bg-paper dark:bg-dark-dark border border-rule dark:border-rule-dark text-black dark:text-white p-3 rounded-md opacity-0 hover:text-primary! dark:hover:text-primary-dark!;
+  }
+  &.active .toc-button {
+    @apply opacity-100 delay-100 transition-all duration-200 bg-paper dark:bg-dark-dark text-black dark:text-white;
+  }
+
+  &.not-visible {
+    transform: translateX(100%);
+    .toc-button {
+      @apply bg-dark dark:bg-white text-white dark:text-dark border-dark dark:border-white hover:text-white! dark:hover:text-dark!;
+    }
+  }
+
+  & ul {
+    max-height: calc(100vh - 160px);
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #d6cfc2;
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #a59d8f;
+    }
+    &:is(.dark *) {
+      &::-webkit-scrollbar-thumb {
+        background: #33373d;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: #3d4249;
+      }
+    }
+  }
+}
+
+/* prose/typography */
+.content {
+  /* Skip the Video.js player's internals; :where() keeps specificity unchanged. */
+  *:where(:not(.video-embed *)) {
+    @apply break-words mb-6;
+    &:first-child {
+      @apply mt-0;
+    }
+    &:last-child {
+      margin-bottom: 0 !important;
+    }
+  }
+  .lightense-wrap {
+    margin-bottom: 0 !important;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply mt-12 mb-4 scroll-m-24;
+  }
+  h2 { @apply text-[1.6rem] md:text-[1.9rem]; }
+  h3 { @apply text-[1.35rem] md:text-[1.5rem]; }
+  h4 { @apply text-lg md:text-xl; }
+  b, strong {
+    @apply font-semibold text-dark dark:text-white;
+  }
+  a {
+    @apply underline decoration-primary/40 dark:decoration-primary-dark/50 underline-offset-[3px] decoration-1;
+    &:not(.btn):hover {
+      @apply text-primary dark:text-primary-dark decoration-current;
+    }
+  }
+  hr {
+    @apply my-12 border-rule dark:border-rule-dark;
+  }
+
+  /* embeds (tweets, LinkedIn posts, maps) never exceed the column */
+  iframe, video, embed, object {
+    @apply max-w-full;
+  }
+
+  /* image & figure style */
+  img {
+    @apply max-w-full h-auto inline-block mb-5;
+  }
+  figure {
+    img {
+      @apply mb-0;
+    }
+    figcaption {
+      @apply text-center mt-3 text-sm text-gray dark:text-gray-dark font-secondary;
+    }
+  }
+
+  /* gallery style */
+  .gallery {
+    @apply grid justify-center content-center grid-cols-2 gap-4 md:grid-cols-3;
+    * {
+      @apply mb-0;
+    }
+  }
+
+  /* list style */
+  ol,
+  ul {
+    ol, ul {
+      @apply pt-2;
+    }
+    li {
+      @apply mb-2;
+    }
+  }
+  ol {
+    @apply pl-7 list-decimal;
+    li::marker {
+      @apply text-[0.9em] text-gray dark:text-gray-dark;
+    }
+  }
+  ul {
+    @apply pl-0 mb-6 list-none;
+    ul {
+      @apply pl-5;
+    }
+    li {
+      @apply pl-6 relative;
+      &::before {
+        @apply absolute content-[""] h-px w-3 bg-dark/50 left-0 top-[0.85em];
+      }
+      &:is(.dark *)::before {
+        @apply bg-white/50;
+      }
+    }
+  }
+
+  :not(pre) > code {
+    @apply bg-dark/[0.06] dark:bg-white/10 px-1.5 py-0.5 rounded-sm font-mono text-[0.85em];
+  }
+
+  /* table style */
+  .responsive-table {
+    overflow-x: auto;
+    padding: 1px;
+  }
+  table {
+    @apply font-secondary text-[0.95rem] min-w-[640px] w-full max-w-full border-collapse;
+  }
+  table, thead, tbody, tfoot, th, tr, td {
+    word-break: initial;
+  }
+  table td,
+  table th {
+    @apply mb-0 align-top py-3 px-4 border-b border-rule dark:border-rule-dark;
+  }
+  th {
+    @apply text-left font-semibold text-dark dark:text-white border-b-2 border-dark/70 dark:border-white/60;
+  }
+  thead, tbody {
+    @apply mb-0;
+  }
+
+  /* blockquote style */
+  blockquote {
+    @apply my-10 pl-6 border-l-2 border-primary dark:border-primary-dark text-dark dark:text-white;
+    p {
+      @apply mb-0 font-primary text-[1.3rem] md:text-[1.45rem] leading-snug italic;
+    }
+    cite {
+      @apply block mt-3! text-sm font-secondary not-italic text-gray dark:text-gray-dark;
+      &::before {
+        content: "— ";
+      }
+    }
+  }
+}
+
+/* long-form reading: serif body text at a comfortable measure */
+.content.prose-reading {
+  @apply font-primary text-[1.13rem] md:text-[1.22rem] text-[#24272c] dark:text-[#d6dadf];
+  line-height: 1.72;
+  p {
+    line-height: 1.72;
+  }
+  h2, h3, h4 {
+    @apply font-secondary font-semibold tracking-[-0.01em];
+  }
+  h2 { @apply text-[1.4rem] md:text-[1.6rem]; }
+  h3 { @apply text-[1.15rem] md:text-[1.25rem]; }
+  > p:first-of-type {
+    @apply text-[1.22rem] md:text-[1.35rem] text-dark dark:text-white;
+  }
+}
+
+/* Kept here rather than in vendor-overrides.css: it has to beat
+   `.content *:last-child { margin-bottom: 0 !important }`, and a layered
+   !important always wins over an unlayered one. */
+.content .link-preview .link-preview__content + img {
+  margin: -1px !important;
+}

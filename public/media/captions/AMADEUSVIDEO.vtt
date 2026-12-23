@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.770
+our project is Amadeus. The science of waves
+surrounds us. At the present moment, you might
+
+00:00:07.770 --> 00:00:16.820
+notice these waves around you in the form of
+sound. We usually learn about this through music
+
+00:00:16.820 --> 00:00:23.000
+classes or physics classes, where these concepts
+are illustrated through the use of animations
+
+00:00:23.000 --> 00:00:31.620
+or physical devices like ropes. We decided
+to bridge this gap by creating an immersive
+
+00:00:31.620 --> 00:00:39.450
+educational experience in VR for everyone
+that ties together the science of sound
+
+00:00:39.450 --> 00:00:41.170
+and music. We
+
+00:00:41.170 --> 00:00:49.040
+created a controller repurposed from a
+Guitar Hero controller that you can use to
+
+00:00:49.040 --> 00:00:50.330
+change the variables
+
+00:00:50.330 --> 00:01:00.630
+of sound like frequency, amplitude, LFO.
+This controller communicates with Unity to
+
+00:01:00.630 --> 00:01:02.020
+change the environment
+
+00:01:02.020 --> 00:01:08.000
+relative to the change in sounds. As
+you can see, the waves of particles
+
+00:01:08.000 --> 00:01:10.290
+surrounding you are changing
+
+00:01:10.290 --> 00:01:16.960
+when the LFO changes, when the frequency
+changes, or when the amplitude changes.
+
+00:01:16.960 --> 00:01:20.520
+And our tone keys
+
+00:01:20.520 --> 00:01:27.690
+activate different tones depending on which
+button is pressed. In the future, Amadeus
+
+00:01:27.690 --> 00:01:29.000
+can be expanded
+
+00:01:29.000 --> 00:01:36.030
+for future lessons that involve more complex
+concepts and even build a home kit to
+
+00:01:36.030 --> 00:01:37.330
+bring another level
+
+00:01:37.330 --> 00:01:45.210
+of STEM education into it and make sound
+a more tangible, real experience so you
+
+00:01:45.210 --> 00:01:46.950
+can better connect
+
+00:01:46.950 --> 00:01:52.310
+with the environment around you. Thank you
+for your time. Again, our project is Amadeus.
