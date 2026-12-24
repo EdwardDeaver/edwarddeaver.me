@@ -23,11 +23,21 @@ npx wrangler deploy
 The DNS records for `edwarddeaver.me` must be Proxied (orange cloud) for the
 route to run.
 
-## Keep video requests out of the Worker
+## Keep the Worker to page requests (free plan)
 
 The free plan allows 100,000 Worker requests a day, and every request on the
-route counts. In the Cloudflare dashboard, add a Workers Route for
-`edwarddeaver.me/media/*` with **Worker: None**; the more specific route wins.
+`edwarddeaver.me/*` route counts, including images, scripts and video. In the
+Cloudflare dashboard (Workers Routes), add these routes with **Worker: None**;
+the more specific route wins, so these requests go straight to GitHub Pages:
+
+| Route                       | What it skips                 |
+|-----------------------------|-------------------------------|
+| `edwarddeaver.me/media/*`   | Videos, captions, thumbnails  |
+| `edwarddeaver.me/_astro/*`  | Images, CSS and JS            |
+
+Also set the `edwarddeaver.me/*` route's request limit failure mode to
+**Fail open**. If the daily limit is ever reached, requests then go to GitHub
+Pages instead of failing, and agents just get HTML until the count resets.
 
 ## Test
 
