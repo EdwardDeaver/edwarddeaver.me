@@ -2,9 +2,12 @@
 # https://docs.astro.build/en/guides/deploy/github/
 name: Deploy Astro site to Pages
 
+# Deploys only when the gh-pages branch moves, so work merged into master
+# doesn't go live until you publish it:
+#   git push origin master:gh-pages
 on:
   push:
-    branches: ["master"]
+    branches: ["gh-pages"]
   workflow_dispatch:
 
 permissions:
