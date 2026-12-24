@@ -43,7 +43,7 @@ Also, there are pneumatics that would do parts of the job well like speed and to
 
 I picked up a couple Large push-pull solenoids and tested them. The solenoid is faster, a lot faster than the stepper motor. It can do a round trip in 100ms. Thank you to madbodger on the Adafruit Discord for helping me with the ULN2803 circuit.
 
-<AstroImage src="assets/blog/IMG_4199.webp" alt="  Circuit of ULN2803 on a bread board" width={1500} height={2000} caption="  Circuit of ULN2803 on a bread board" />
+<AstroImage src="assets/blog/IMG_4199.webp" alt="Circuit of ULN2803 on a bread board" width={1500} height={2000} caption="  Circuit of ULN2803 on a bread board" />
 
 The trade off for this speed is torque, pull isn't even close to what that stepper could do. These work in a way, if I wanted to use test drum pads like the tutorial it'd be fine but I want spectacle. I want things moving. To achieve that I need something that had a longer stroke length to pull my kick drum pedal and that's where the longer stroke car lock solenoids came in.
 
@@ -53,13 +53,13 @@ At 60 FPS it's hard to measure the speed but it's about 140 ms for the down stro
 
 So here we are. A working solution.
 
-<Vimeo id="804973444" />
+<Video src="/media/vimeo-804973444.mp4" poster="/media/thumbnails/vimeo-804973444.jpg" aspect="9 / 16" />
 
 Drum hitting pizza pan.
 
 But, the ULN2803 doesn't do well when sinking 5 amps into it, it can only take 500ma per channel so... relays it is.
 
-<Vimeo id="804952344" />
+<Video src="/media/vimeo-804952344.mp4" poster="/media/thumbnails/vimeo-804952344.jpg" />
 
 I have parts on order to get MIDI working. I'm conflicted if I'll implement it and just go with CV instead.
 

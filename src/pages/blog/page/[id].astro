@@ -1,59 +1,52 @@
 ---
 import { settings } from "@config/site.config.json";
 
-import BlogCard from "@components/BlogCard.astro";
-import PageHeader from "@components/PageHeader.astro";
 import Pagination from "@components/Pagination.astro";
-import Layout from '@layouts/Layout.astro';
+import WritingIndex from "@components/WritingIndex.astro";
+import Layout from "@layouts/Layout.astro";
+import { postTopic } from "@src/utils/topics";
 
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
+// Older paginated URLs. /blog now lists everything; these stay so links keep working.
 export async function getStaticPaths() {
-  const allAuthors: CollectionEntry<"author">[] = await getCollection("author");
-  const allPosts: CollectionEntry<"blog">[] = (await getCollection("blog")).sort(
-    (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
-      b.data.date.valueOf() - a.data.date.valueOf()
-  );
+  const allPosts: CollectionEntry<"blog">[] = (await getCollection("blog"))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const postsPerPage: number = settings?.pagination || 6;
   const totalPages: number = Math.ceil(allPosts.length / postsPerPage);
+  const counts = {
+    all: allPosts.length,
+    cities: allPosts.filter((p) => postTopic(p) === "cities").length,
+    technology: allPosts.filter((p) => postTopic(p) === "technology").length,
+  };
 
   return Array.from({ length: totalPages }, (_, i) => {
     const currentPage = i + 1;
-    const currentPagesPost: CollectionEntry<"blog">[] = allPosts.slice(
-      (currentPage - 1) * postsPerPage, currentPage * postsPerPage
-    );
-
     return {
-      params: { id: String(currentPage) }, // id is used in the URL
-      props: { currentPagesPost, allAuthors, totalPages, currentPage },
+      params: { id: String(currentPage) },
+      props: {
+        currentPagesPost: allPosts.slice((currentPage - 1) * postsPerPage, currentPage * postsPerPage),
+        totalPages,
+        currentPage,
+        counts,
+      },
     };
   });
 }
 
-const { currentPagesPost, allAuthors, totalPages, currentPage } = Astro.props;
+const { currentPagesPost, totalPages, currentPage, counts } = Astro.props;
 ---
 
-<Layout title={`Page ${currentPage} of ${totalPages} - Blog Posts`}>
-
-  <PageHeader title="All posts" />
-
-  <!-- START :: All posts -->
-  <section>
-    <div class="container">
-      <div class="row gy-6 gx-4">
-        {currentPagesPost.map((post) => (
-          <div class="lg:col-6">
-            <BlogCard post={post} allAuthors={allAuthors} />
-          </div>
-        ))}
-
-        <div class="col-12">
-          <Pagination totalPages={totalPages} currentPage={currentPage} section="blog" />
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- END :: All posts -->
+<Layout title={`Page ${currentPage} of ${totalPages} — Writing — Edward Deaver`}>
+  <WritingIndex
+    posts={currentPagesPost}
+    counts={counts}
+    title="Notes on cities, technology, and making things"
+    description={`Page ${currentPage} of ${totalPages}.`}
+  >
+    <Pagination totalPages={totalPages} currentPage={currentPage} section="blog" />
+  </WritingIndex>
 </Layout>

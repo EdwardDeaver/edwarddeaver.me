@@ -1,0 +1,28 @@
+---
+import WritingIndex from "@components/WritingIndex.astro";
+import Layout from "@layouts/Layout.astro";
+import { postTopic, topics, type TopicSlug } from "@src/utils/topics";
+
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  return (Object.keys(topics) as TopicSlug[]).map((topic) => ({ params: { topic } }));
+}
+
+const topic = Astro.params.topic as TopicSlug;
+const allPosts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = allPosts.filter((p) => postTopic(p) === topic);
+
+const counts = {
+  all: allPosts.length,
+  cities: allPosts.filter((p) => postTopic(p) === "cities").length,
+  technology: allPosts.filter((p) => postTopic(p) === "technology").length,
+};
+const { title, description } = topics[topic];
+---
+
+<Layout title={`${title} — Writing — Edward Deaver`} description={description}>
+  <WritingIndex posts={posts} counts={counts} activeTopic={topic} title={title} description={description} />
+</Layout>

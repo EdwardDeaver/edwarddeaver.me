@@ -1,54 +1,44 @@
 ---
-import { settings } from "@config/site.config.json";
-
-import BlogCard from "@components/PortfolioCard.astro";
 import PageHeader from "@components/PageHeader.astro";
-import Pagination from "@components/Pagination.astro";
-import Layout from '@layouts/Layout.astro';
+import ProjectCard from "@components/ProjectCard.astro";
+import Layout from "@layouts/Layout.astro";
 
-import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
-const allPosts: CollectionEntry<"portfolio">[] = (await getCollection("portfolio")).sort(
-  (a: CollectionEntry<"portfolio">, b: CollectionEntry<"portfolio">) =>
-    b.data.date.valueOf() - a.data.date.valueOf()
-);
+const projects = (await getCollection("portfolio"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const allAuthors: CollectionEntry<"author">[] = await getCollection("author");
-
-const postsPerPage: number = settings?.portfolio_post_page_amount;
-// const totalPages: number = Math.ceil(allPosts.length / postsPerPage);
-const totalPages: number = 1;
+const featured = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
 ---
 
 <Layout
-  title={"Example All posts"}
-  meta_title={""}
-  description={""}
-  image={""}
-  author={""}
-  keywords={""}
-  noindex={false}
-  canonical={""}
+  title="Work — Edward Deaver"
+  description="Selected projects by Edward Deaver: interactive installations, augmented reality, civic mapping, and data tools."
 >
+  <PageHeader
+    title="Selected projects"
+    description="Installations, AR experiences, civic data tools, and experiments, built across hardware and software, often with collaborators."
+  />
 
-  <PageHeader title="All posts" />
-
-  <!-- START :: All posts -->
-  <section>
+  <section class="pb-8">
     <div class="container">
-      <div class="row gy-6 gx-4">
-        {allPosts.map((post) => (
-          <div class="lg:col-6">
-            <BlogCard post={post} allAuthors={allAuthors} />
-          </div>
-        ))}
-
-        <div class="col-12">
-          <Pagination totalPages={totalPages} currentPage={1} section="portfolio" />
+      {featured.length > 0 && (
+        <div class="grid gap-16 border-t border-dark dark:border-white/70 pt-10 md:pt-14 mb-16 md:mb-24">
+          {featured.map((post, i) => (
+            <ProjectCard post={post} size="lg" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} headingLevel="h2" />
+          ))}
         </div>
+      )}
+
+      <div class="section-head">
+        <h2>More projects</h2>
+        <span class="label">{rest.length} projects</span>
+      </div>
+      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {rest.map((post) => <ProjectCard post={post} />)}
       </div>
     </div>
   </section>
-  <!-- END :: All posts -->
 </Layout>

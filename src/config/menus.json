@@ -1,17 +1,13 @@
 {
   "mainMenu": [
     {
-      "name": "Home",
-      "link": "/",
-      "target": "_top"
-    },
-    {
-      "name": "Portfolio",
+      "name": "Work",
       "link": "/portfolio",
-      "target": "_top"
+      "target": "",
+      "rel": ""
     },
     {
-      "name": "Blog",
+      "name": "Writing",
       "link": "/blog",
       "target": "",
       "rel": ""

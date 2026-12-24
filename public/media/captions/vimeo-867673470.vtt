@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:09.720
+Hi, HackUpState. I'm Edward Deaver. I created
+the IsTheMailHereYet project, born on necessity
+
+00:00:09.720 --> 00:00:19.910
+to see when a FedEx package or UPS package
+is being shipped. I received a WeMissYou note
+
+00:00:19.910 --> 00:00:26.580
+on Saturday morning. So here's the tech stack.
+It's all running on, it's a Python script that
+
+00:00:26.580 --> 00:00:36.630
+is taking in a webcam via OpenCV, passing
+that to TensorFlow. If it is a UPS or FedEx
+
+00:00:36.630 --> 00:00:48.180
+truck, it sends me an email via Gmail. So here's
+what I built, and we'll get into this a little
+
+00:00:48.180 --> 00:00:58.810
+more on the demo. And the model was made using
+Google's Teachable machine, and I just batch
+
+00:00:58.810 --> 00:01:08.650
+downloaded Bing image results for that. Technical
+challenges. I'm running CUDA11. TensorFlow only
+
+00:01:08.650 --> 00:01:17.150
+supports CUDA10. I originally was using a
+Wyzecam using an RTSP stream, but I kept
+
+00:01:17.150 --> 00:01:18.370
+getting so many
+
+00:01:18.370 --> 00:01:25.790
+dropped frames that was crashing my program.
+So I moved on to using my own webcam. And this
+
+00:01:25.790 --> 00:01:32.930
+is my first time using TensorFlow or OpenCV.
+A steep learning curve, but a really rewarding
+
+00:01:32.930 --> 00:01:44.280
+payoff. Okay, we are back. And my webcam
+is now being controlled via the app. So
+
+00:01:44.280 --> 00:01:45.350
+now I will
+
+00:01:45.350 --> 00:01:51.730
+point the webcam at my screen, which has an
+image of a FedEx truck. And then we will move
+
+00:01:51.730 --> 00:02:00.230
+on to a UPS truck. As you can see, this is the
+email for the application. There's nothing there,
+
+00:02:00.230 --> 00:02:10.750
+but there will be as soon as we do that.
+And now it is sleeping. And there we go.
+
+00:02:10.750 --> 00:02:16.820
+Our FedEx truck is
+
+00:02:16.820 --> 00:02:30.240
+here. We're going to test it out on a UPS
+truck. UPS and UPS truck has been sent in
+
+00:02:30.240 --> 00:02:32.580
+the email. Let's see
+
+00:02:32.580 --> 00:02:40.410
+that it was sent at 1027 a.m. All right.
+And that's my project. Thank you so much
+
+00:02:40.410 --> 00:02:42.730
+for watching. And
+
+00:02:42.730 --> 00:02:46.340
+this has been a great virtual hack update.

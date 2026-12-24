@@ -1,118 +1,81 @@
 ---
-import { generateParagraph } from "@src/utils/generateParagraph";
-import { markdownify, slugify } from "@src/utils/textConverter";
-
 import AstroImage from "@components/helpers/AstroImage.astro";
-import PageHeader from "@components/PageHeader.astro";
-import Layout from '@layouts/Layout.astro';
+import SocialLinks from "@components/SocialLinks.astro";
+import Layout from "@layouts/Layout.astro";
+import { jsonLdGraph, personSchema } from "@src/utils/seo";
+import { markdownify } from "@src/utils/textConverter";
 
 import type { CollectionEntry } from "astro:content";
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry } from "astro:content";
+
 const aboutPage = await getEntry("pages", "about");
 
 if (!aboutPage || aboutPage?.data.draft) {
-  const res = new Response(null, { status: 404, });
-  res.headers.append("content-type", "text/html")
+  const res = new Response(null, { status: 404 });
+  res.headers.append("content-type", "text/html");
   return res;
 }
 
-const { title, metadata, intro, our_writers } : any = aboutPage?.data;
-
-const allPosts: CollectionEntry<"blog">[] = await getCollection("blog");
+const { title, metadata, intro }: any = aboutPage?.data;
 const allAuthors: CollectionEntry<"author">[] = await getCollection("author");
 
-// count the number of posts written by each author
-const authorCounts: Record<string, number> = allAuthors.reduce((counts, author) => {
-  const count = allPosts.filter((post) => post.data.author === author.data.title).length;
-  return { ...counts, [author.data.title]: count > 0 ? (count > 9 ? count : "0" + count) : 0 };
-}, {});
+// The intro text is markdown: everything before the first "## " heading is the lead.
+const description: string = intro.description ?? "";
+const split = description.search(/^## /m);
+const lead = split === -1 ? description : description.slice(0, split);
+const rest = split === -1 ? "" : description.slice(split);
+const leadHtml = await markdownify(lead, true);
+const restHtml = await markdownify(rest, true);
+const portrait = intro.images?.[0];
 
-// sort author by number of posts
-const sortedAuthors = allAuthors.sort((a, b) => authorCounts[b.data.title] - authorCounts[a.data.title]);
-
-const introContent = await markdownify(intro.description ?? "");
+const jsonLd = jsonLdGraph(
+  { "@type": "AboutPage", url: new URL("/about/", Astro.site).href, mainEntity: { "@id": new URL("/#person", Astro.site).href } },
+  await personSchema(allAuthors[0])
+);
 ---
 
 <Layout
   title={title}
   meta_title={metadata.title}
-  description={metadata.description} 
-  image={metadata.image} 
-  author={metadata.author} 
-  keywords={metadata.keywords} 
-  noindex={metadata.noindex} 
+  description={metadata.description}
+  image={metadata.image}
+  author={metadata.author}
+  keywords={metadata.keywords}
+  noindex={metadata.noindex}
   canonical={metadata.canonical}
+  jsonLd={jsonLd}
 >
-  <PageHeader title={title} />
-
-	<section>
-    <div class="container -mt-2">
-      <div class="row justify-center mb-12">
-        <div class="lg:col-10 text-center">
-          <h2 class="text-dark" set:html={intro.title ?? ""} />
-          <div class="content mt-6" set:html={generateParagraph(introContent)} />
+  <section class="pt-12 md:pt-20 pb-16 md:pb-24">
+    <div class="container">
+      <div class="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+        <div class="max-w-[44rem]">
+          <h1 class="text-[2.3rem] sm:text-[2.8rem] md:text-[3.3rem] leading-[1.08] tracking-[-0.02em] mb-8" set:html={intro.title ?? title} />
+          <div class="content text-lg md:text-[1.15rem] [&>p:first-child]:text-xl [&>p:first-child]:md:text-[1.35rem] [&>p:first-child]:font-primary [&>p:first-child]:leading-snug [&>p:first-child]:text-dark dark:[&>p:first-child]:text-white" set:html={leadHtml} />
+          {rest && <div class="content mt-12 pt-2 border-t border-rule dark:border-rule-dark md:text-[1.06rem]" set:html={restHtml} />}
         </div>
-      </div>
 
-      <div class="row gy-2 sm:gy-3 g-2 sm:g-3 lg:g-4 justify-center text-center">
-        {intro.images.map((item: {src: string; width: number; height: number; grid_class: string}, index: number) => (
-          <div
-            class={`
-              ${item.grid_class} 
-              image-grid-${index + 1} 
-              [&:nth-child(2)_img]:md:mt-12
-              [&:nth-child(3)_img]:md:mt-3
-            `}>
-            <AstroImage
-              class="max-w-full rounded-lg mt-0"
-              src={item.src}
-              alt="about image"
-              width={item.width}
-              height={item.height}
-            />
+        <aside class="order-first lg:order-none">
+          <div class="lg:sticky lg:top-24 grid gap-6 max-w-xs">
+            {portrait && (
+              <AstroImage
+                class="w-full aspect-[4/5] object-cover border border-rule dark:border-rule-dark"
+                src={portrait.src}
+                alt={portrait.alt ?? "Edward Deaver"}
+                width={320}
+                height={400}
+                position={portrait.position ?? "top"}
+                loading="eager"
+                densities={[1, 2]}
+              />
+            )}
+            <div class="grid gap-4">
+              <p class="label mb-0">Elsewhere</p>
+              <SocialLinks />
+              <a class="btn btn-primary w-fit" href="/contact">Get in touch</a>
+            </div>
           </div>
-        ))}
+        </aside>
       </div>
     </div>
   </section>
-
-  {our_writers.enable && (
-    <section class="section-sm pb-0">
-      <div class="container">
-        <h2 class="section-title text-center">
-          <span>{our_writers.title}</span>
-        </h2>
-
-        <div class="row gy-5 row-cols-2 sm:row-cols-3 lg:row-cols-4 justify-center">
-          {sortedAuthors.slice(0, 3).map((author) => (
-            <a class="inline-block group text-center" href={"/author/" + slugify(author.slug)}>
-              <AstroImage
-                class="max-w-full transition-all duration-300 group-hover:opacity-75 h-20 sm:h-24 md:h-32 w-20 sm:w-24 md:w-32 rounded-clip mx-auto bg-white"
-                src={author.data.image}
-                alt={author.data.title}
-                width={112}
-                height={112}
-              />
-              
-              <h4 class="text-dark mt-4 sm:mt-5 mb-1">{author.data.title}</h4>
-              <p class="font-medium mb-2 text-[#505050] dark:text-gray-dark">{author.data.subtitle}</p>
-              <p class="text-sm mb-0 leading-tight"><span class="font-semibold">{authorCounts[author.data.title]}</span> Published posts</p>
-            </a>
-          ))}
-            <a class="inline-block group text-center" href="/author">
-              <div class="max-w-full h-20 sm:h-24 md:h-32 w-20 sm:w-24 md:w-32 rounded-clip mx-auto bg-white dark:bg-dark-dark grid place-content-center">
-                <svg class="transition-opacity duration-300 group-hover:opacity-50 h-10 sm:h-16 w-10 sm:w-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" color="currentColor"><path d="M2.5 12c0-4.478 0-6.718 1.391-8.109S7.521 2.5 12 2.5c4.478 0 6.718 0 8.109 1.391S21.5 7.521 21.5 12c0 4.478 0 6.718-1.391 8.109S16.479 21.5 12 21.5c-4.478 0-6.718 0-8.109-1.391S2.5 16.479 2.5 12"/><path d="M7.5 17c2.332-2.442 6.643-2.557 9 0m-2.005-7.5c0 1.38-1.12 2.5-2.503 2.5a2.5 2.5 0 0 1-2.504-2.5c0-1.38 1.12-2.5 2.504-2.5a2.5 2.5 0 0 1 2.503 2.5"/></g></svg>
-              </div>
-              
-              <div class="bg-gradient-to-r to-body dark:to-body-dark via-white dark:via-dark-dark from-body dark:from-body-dark w-40 h-6 sm:h-7 mt-4 sm:mt-5 mb-3 mx-auto"></div>
-              <div class="bg-gradient-to-r to-body dark:to-body-dark via-white dark:via-dark-dark from-body dark:from-body-dark w-40 h-4 mb-4 mx-auto"></div>
-              <p class="text-sm flex gap-x-2 justify-center items-center mb-0 leading-tight transition-opacity duration-300 group-hover:opacity-50">
-                View all <span class="hidden sm:inline">Authors</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" color="currentColor"><path d="M2.5 12c0-4.478 0-6.718 1.391-8.109S7.521 2.5 12 2.5c4.478 0 6.718 0 8.109 1.391S21.5 7.521 21.5 12c0 4.478 0 6.718-1.391 8.109S16.479 21.5 12 21.5c-4.478 0-6.718 0-8.109-1.391S2.5 16.479 2.5 12"/><path d="M10 7s4 3.682 4 5s-4 5-4 5"/></g></svg>
-              </p>
-            </a>
-        </div>
-      </div>
-    </section>
-  )}
 </Layout>

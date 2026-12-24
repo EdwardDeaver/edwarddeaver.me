@@ -1,12 +1,9 @@
 ---
-import SearchComponent from "./SearchComponent.jsx";
-
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import { getTaxonomyWithCounts } from "@src/utils/taxonomy";
 import { humanize, slugify } from "@src/utils/textConverter";
-import AstroImage from "./helpers/AstroImage.astro";
 
 // all posts
 const allPosts: CollectionEntry<"blog">[] = (await getCollection("blog")).sort(
@@ -27,27 +24,35 @@ const {
 } = getTaxonomyWithCounts(allPosts, 'categories');
 
 // is link active
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/";
 const isActive = (link: string) => 
   currentPath === link || currentPath === link + "/";
 ---
 
 <div id="search-block" class="search-block">
   <div class="container">
-    <SearchComponent client:load posts={allPosts}>
-      {allPosts.map((post) => (
-        <AstroImage src={post.data.image} alt={post.slug} width={190} height={98} format="webp" />
-      ))}
-    </SearchComponent>
+    <div class="flex items-center gap-3 mb-6 sm:mb-8">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Type to search blog.."
+        aria-label="Search blog posts"
+        autocomplete="off"
+      />
+      <button type="button" id="search-close" aria-label="Close search" class="hover:scale-110 transition-all">
+        <svg class="text-primary dark:text-primary-dark" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <div id="search-output" aria-live="polite"></div>
 
     <div class="max-w-3xl">
       <p class="h4 mb-4">Explorer posts by categories</p>
       <div class="flex flex-wrap items-center gap-2 sm:gap-3 [&_a]:bg-primary/10 [&_a]:dark:bg-black/20 [&_a]:text-dark [&_a]:dark:text-white [&_a]:font-medium [&_a]:px-[14px] [&_a]:py-[5px] [&_a]:text-[13px] [&_a]:sm:text-[15px] [&_a]:rounded-md [&_a]:transition-all [&_a:hover]:bg-primary [&_a:hover]:dark:bg-primary-dark [&_a:hover]:text-white">
         {allCategories.map((category) => (
-          <a class={`group ${isActive(`/categories/${slugify(category)}`) && "!bg-primary dark:!bg-primary-dark !text-white"}`} href={`/categories/${slugify(category)}`}>
+          <a class={`group ${isActive(`/categories/${slugify(category)}`) && "bg-primary! dark:bg-primary-dark! text-white!"}`} href={`/categories/${slugify(category)}`}>
             {humanize(category)}
             {categoryCounts[category] > 1 && (
-              <span class={`-mr-px -translate-y-px bg-primary dark:bg-primary-dark text-white rounded-full group-hover:bg-white group-hover:text-primary group-hover:dark:text-primary-dark h-4 sm:h-5 w-4 sm:w-5 inline-grid place-content-center text-xs font-semibold transition-all duration-200 ${isActive(`/categories/${slugify(category)}`) && "!bg-white !text-primary dark:!text-primary-dark"}`}>{categoryCounts[category]}</span>
+              <span class={`-mr-px -translate-y-px bg-primary dark:bg-primary-dark text-white rounded-full group-hover:bg-white group-hover:text-primary group-hover:dark:text-primary-dark h-4 sm:h-5 w-4 sm:w-5 inline-grid place-content-center text-xs font-semibold transition-all duration-200 ${isActive(`/categories/${slugify(category)}`) && "bg-white! text-primary! dark:text-primary-dark!"}`}>{categoryCounts[category]}</span>
             )}
           </a>
         ))}
@@ -58,10 +63,10 @@ const isActive = (link: string) =>
       <p class="h4 mb-4">Explorer posts by tags</p>
       <div class="flex flex-wrap items-center gap-2 sm:gap-3 [&_a]:bg-primary/10 [&_a]:dark:bg-black/20 [&_a]:text-dark [&_a]:dark:text-white [&_a]:font-medium [&_a]:px-[14px] [&_a]:py-[5px] [&_a]:text-[13px] [&_a]:sm:text-[15px] [&_a]:rounded-md [&_a]:transition-all [&_a:hover]:bg-primary [&_a:hover]:dark:bg-primary-dark [&_a:hover]:text-white">
         {allTags.map((tag) => (
-          <a class={`group ${isActive(`/tags/${slugify(tag)}`) && "!bg-primary !text-white"}`} href={`/tags/${slugify(tag)}`}>
+          <a class={`group ${isActive(`/tags/${slugify(tag)}`) && "bg-primary! text-white!"}`} href={`/tags/${slugify(tag)}`}>
             {humanize(tag)}
             {tagCounts[tag] > 1 && (
-              <span class={`-mr-px -translate-y-px bg-primary dark:bg-primary-dark text-white rounded-full group-hover:bg-white group-hover:text-primary group-hover:dark:text-primary-dark h-4 sm:h-5 w-4 sm:w-5 inline-grid place-content-center text-xs font-semibold transition-all duration-200 ${isActive(`/tags/${slugify(tag)}`) && "!bg-white !text-primary dark:!text-primary-dark"}`}>{tagCounts[tag]}</span>
+              <span class={`-mr-px -translate-y-px bg-primary dark:bg-primary-dark text-white rounded-full group-hover:bg-white group-hover:text-primary group-hover:dark:text-primary-dark h-4 sm:h-5 w-4 sm:w-5 inline-grid place-content-center text-xs font-semibold transition-all duration-200 ${isActive(`/tags/${slugify(tag)}`) && "bg-white! text-primary! dark:text-primary-dark!"}`}>{tagCounts[tag]}</span>
             )}
           </a>
         ))}
@@ -69,3 +74,79 @@ const isActive = (link: string) =>
     </div>
   </div>
 </div>
+<script>
+  import { formatDate } from "@src/utils/formatDate";
+
+  type Post = {
+    id: string; title: string; description: string; date: string;
+    tags: string[]; categories: string[]; image?: string; text: string;
+  };
+
+  const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+  let index: Post[] | null = null;
+  let loading: Promise<void> | null = null;
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+  // Fetch the search index the first time search is used, not on page load.
+  const loadIndex = () =>
+    (loading ??= fetch(`${BASE}/search-index.json`)
+      .then((r) => r.json())
+      .then((data) => { index = data; })
+      .catch(() => { loading = null; }));
+
+  const calendar =
+    '<svg class="-translate-y-px" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /><path d="M16 3l0 4" /><path d="M8 3l0 4" /><path d="M4 11l16 0" /><path d="M8 15h2v2h-2z" /></svg>';
+
+  const render = () => {
+    const input = document.getElementById("search-input") as HTMLInputElement | null;
+    const out = document.getElementById("search-output");
+    if (!input || !out) return;
+    const raw = input.value;
+    const term = raw.trim().toLowerCase();
+    if (!term || !index) { out.innerHTML = ""; return; }
+
+    const results = index.filter((p) =>
+      p.title.toLowerCase().includes(term) ||
+      p.description.toLowerCase().includes(term) ||
+      p.text.includes(term) ||
+      p.tags.some((t) => t.toLowerCase().includes(term)) ||
+      p.categories.some((c) => c.toLowerCase().includes(term))
+    );
+
+    const q = `"<span class="text-primary dark:text-primary-dark">${esc(raw)}</span>"`;
+    if (!results.length) {
+      out.innerHTML = `<div class="mb-6 sm:mb-8 pb-6 sm:pb-10 border-b border-dark/5 dark:border-[#313846] h4 font-primary text-black dark:text-white">No results for ${q}</div>`;
+      return;
+    }
+    out.innerHTML =
+      `<div class="mb-6 h4 font-primary text-black dark:text-white">Results for ${q}</div>` +
+      `<div class="search-results grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-y-7 gap-x-4 sm:gap-7 mb-10 pb-10 overflow-x-hidden overflow-y-auto px-1 sm:px-3 -mx-1 sm:-mx-3 border-b border-dark/10 dark:border-[#313846]">` +
+      results.map((p) =>
+        `<a class="group" title="${esc(p.title)}" href="${BASE}/blog/${esc(p.id)}">` +
+          (p.image ? `<img class="w-full h-auto transition-all duration-300 md:group-hover:scale-[1.02] bg-[#f4f0ed] dark:bg-[#2f3644] aspect-video object-cover" src="${esc(p.image)}" alt="" width="190" height="98" loading="lazy">` : "") +
+          `<span class="flex items-center gap-x-1 mt-4 mb-1 text-sm">${calendar}${formatDate(new Date(p.date))}</span>` +
+          `<p class="sm:text-lg font-primary line-clamp-3 leading-snug group-hover:underline">${esc(p.title)}</p>` +
+        `</a>`
+      ).join("") +
+      `</div>`;
+  };
+
+  // Delegated listeners survive ClientRouter page swaps.
+  document.addEventListener("focusin", (e) => {
+    if ((e.target as HTMLElement).id === "search-input") loadIndex();
+  });
+  document.addEventListener("input", (e) => {
+    if ((e.target as HTMLElement).id !== "search-input") return;
+    if (index) render(); else loadIndex()?.then(render);
+  });
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("#search-close")) return;
+    setTimeout(() => {
+      const input = document.getElementById("search-input") as HTMLInputElement | null;
+      if (input) input.value = "";
+      render();
+    }, 300);
+  });
+</script>

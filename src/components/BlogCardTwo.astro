@@ -9,17 +9,18 @@ interface Props {
 	post: CollectionEntry<"blog">
 	allAuthors: CollectionEntry<"author">[] | null
 	variant?: "xs" | "sm" | "lg"
-	loading?: "eager" | "lazy" | null | undefined
+	loading?: "eager" | "lazy" | null | undefined;
+	fetchpriority?: "high" | "low" | "auto";
 }
-const { post, allAuthors, variant, loading } = Astro.props;
+const { post, allAuthors, variant, loading, fetchpriority } = Astro.props;
 
 const { title, description, image, date, author, tags } = post.data;
 const formattedDate = formatDate(date);
 const authorShortName = author.split(" ")[0];
-const postSlug = "/blog/" + post.slug;
+const postSlug = "/blog/" + post.id;
 const authorSlug = "/author/" + slugify(author);
 const tagsSlug = (tag: string) => "/tags/" + slugify(tag);
-const postReadingTime = readingTime(post.body);
+const postReadingTime = readingTime(post.body ?? "");
 
 const authorImage = allAuthors?.find((authorData) => authorData.data.title == author )?.data.image;
 ---
@@ -37,7 +38,10 @@ const authorImage = allAuthors?.find((authorData) => authorData.data.title == au
 				alt={title}
 				width={970}
 				height={500}
+				widths={[400, 560, 720, 970]}
+				sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1023px) 50vw, 600px"
 				loading={loading}
+				fetchpriority={fetchpriority}
 			/>
 		</a>
 	)}
@@ -55,7 +59,7 @@ const authorImage = allAuthors?.find((authorData) => authorData.data.title == au
 	</ul>
 
 	<h3 class={`mb-3 text-balance line-clamp-2 ${variant === "sm" || variant === "xs" ? "h4" : "text-xl md:text-3xl"}`}>
-		<a class="block text-dark dark:text-white hover:text-primary hover:dark:text-primary-dark dark:hover:brightness-[115%]" href={postSlug}>{title}</a>
+		<a class="block text-dark dark:text-white hover:text-primary hover:dark:text-primary-dark dark:hover:brightness-115" href={postSlug}>{title}</a>
 	</h3>
 
 	<p class="line-clamp-2">{description}</p>
@@ -72,11 +76,12 @@ const authorImage = allAuthors?.find((authorData) => authorData.data.title == au
 						class="w-6 h-6 rounded-clip mr-1 group-hover/author:opacity-75 transition-all duration-300"
 						src={authorImage}
 						alt={author}
-						width={26}
-						height={26}
+						width={24}
+						height={24}
+						densities={[1, 2]}
 					/>
 					by
-					<span class="text-dark dark:text-white group-hover/author:text-primary dark:group-hover/author:text-primary-dark dark:hover:brightness-[115%] transition-all duration-300">
+					<span class="text-dark dark:text-white group-hover/author:text-primary dark:group-hover/author:text-primary-dark dark:hover:brightness-115 transition-all duration-300">
 						{authorShortName}
 					</span>
 				</a>

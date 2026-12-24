@@ -1,100 +1,187 @@
 ---
-import { settings } from "@config/site.config.json";
-
-import BlogCardTwo from "@components/PortfolioCardTwo.astro";
-import Layout from '@layouts/Layout.astro';
-import BannerTwo from "@components/BannerTwo.astro";
+import AstroImage from "@components/helpers/AstroImage.astro";
+import PostListItem from "@components/PostListItem.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import Layout from "@layouts/Layout.astro";
+import { jsonLdGraph, personSchema, websiteSchema } from "@src/utils/seo";
+import { postTopic, topics, type TopicSlug } from "@src/utils/topics";
 
 import type { CollectionEntry } from "astro:content";
 import { getCollection, getEntry } from "astro:content";
 
-const allAuthors: CollectionEntry<"author">[] = await getCollection("author");
-const allPosts: CollectionEntry<"portfolio">[] = (await getCollection("portfolio"))
-  .sort(
-    (a: CollectionEntry<"portfolio">, b: CollectionEntry<"portfolio">) =>
-      b.data.date.valueOf() - a.data.date.valueOf()
-  );
+const byDate = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
+  b.data.date.valueOf() - a.data.date.valueOf();
 
-const featuredPosts = allPosts.filter((post) => post.data.featured).slice(0, 3);
-const filteredPosts = allPosts.filter((post) => !post.data.featured).
-  slice(0, settings?.homepage_post_count || 6);
+const allAuthors: CollectionEntry<"author">[] = await getCollection("author");
+const author = allAuthors[0];
+
+const projects = (await getCollection("portfolio")).filter((p) => !p.data.draft).sort(byDate);
+// Featured projects first, then the most recent others.
+const selected = [
+  ...projects.filter((p) => p.data.featured),
+  ...projects.filter((p) => !p.data.featured),
+].slice(0, 4);
+const [leadProject, ...moreProjects] = selected;
+
+const posts = (await getCollection("blog")).filter((p) => !p.data.draft).sort(byDate);
+const recentPosts = posts.slice(0, 5);
+const latestByTopic = Object.fromEntries(
+  (Object.keys(topics) as TopicSlug[]).map((slug) => [slug, posts.find((p) => postTopic(p) === slug)])
+) as Record<TopicSlug, CollectionEntry<"blog"> | undefined>;
+const topicCounts = posts.reduce(
+  (counts, post) => ({ ...counts, [postTopic(post)]: counts[postTopic(post)] + 1 }),
+  { cities: 0, technology: 0 } as Record<TopicSlug, number>
+);
+
+const capabilities = [
+  { title: "Interactive installations", text: "LED, sound, and physical computing pieces that respond to people and live data." },
+  { title: "Augmented & mixed reality", text: "WebXR, TikTok Effect House, and headset prototypes for learning and play." },
+  { title: "APIs & automation", text: "FastAPI and Node services, cloud functions, and pipelines that replace manual work." },
+  { title: "Maps & civic data", text: "Real-time mapping and open-data tools for cities and the people who live in them." },
+];
 
 const homePage = await getEntry("pages", "-index-3");
-const { title, metadata, featured_posts, recent_posts, social_links } : any = homePage?.data;
-
+const { title, metadata }: any = homePage?.data;
+const jsonLd = jsonLdGraph(websiteSchema(), await personSchema(author));
 ---
 
 <Layout
   title={title}
   meta_title={metadata.title}
-  description={metadata.description} 
-  image={metadata.image} 
-  author={metadata.author} 
-  keywords={metadata.keywords} 
-  noindex={metadata.noindex} 
+  description={metadata.description}
+  image={metadata.image}
+  author={metadata.author}
+  keywords={metadata.keywords}
+  noindex={metadata.noindex}
   canonical={metadata.canonical}
+  jsonLd={jsonLd}
 >
-  {featured_posts?.enable && (
-    <section class="pt-8 pb-12 sm:py-16 mb-4 md:mb-6">
-      <div class="container">
-        <div class="mb-8">
-          <p class="uppercase font-medium text-black dark:text-white flex-shrink-0">
-            {featured_posts.title}
+  <!-- Intro -->
+  <section class="pt-14 md:pt-24 pb-16 md:pb-24">
+    <div class="container">
+      <div class="grid gap-10 lg:grid-cols-[1fr_17rem] lg:gap-16 items-end">
+        <div class="max-w-[46rem]">
+          <h1 class="text-[2.6rem] sm:text-[3.2rem] md:text-[3.9rem] lg:text-[4.3rem] leading-[1.04] tracking-[-0.025em] mb-7">
+            Making the spaces we inhabit, physical and digital, work better.
+          </h1>
+          <p class="text-lg md:text-xl max-w-2xl text-pretty mb-9">
+            I build interactive installations, AR experiences, and data tools at the intersection of hardware and software,
+            and I write about urban planning, civic tech, and the things I make along the way.
           </p>
-        </div>
-    
-        <div class="row gy-6 gx-4">
-          {featuredPosts.slice(0, 1).map((post) => (
-            <div class="lg:col-6">
-              <BlogCardTwo
-                post={post}
-                allAuthors={allAuthors}
-                loading="lazy"
-              />
-            </div>
-          ))}
-          {featuredPosts.slice(1).map((post) => (
-            <div class="md:col-6 lg:col-3">
-              <BlogCardTwo
-                post={post}
-                allAuthors={allAuthors}
-                loading="lazy"
-                variant="xs"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {recent_posts?.enable && (
-    <section class="section-sm pb-0 bg-section after:top-0">
-      <div class="container">
-        <h2 class="section-title text-center">
-          <span>{recent_posts.title}</span>
-        </h2>
-        <div class="row gy-6 gx-4">
-          
-          {filteredPosts.map((post, index) => (
-            <div class="md:col-6 xl:col-4">
-              <BlogCardTwo
-                post={post}
-                allAuthors={allAuthors}
-                loading={(index === 0 || index === 1 || index === 2) ? "eager" : "lazy"}
-                variant="sm"
-              />
-            </div>
-          ))}
-
-          <div class="col-12 text-center">
-            <a class="btn btn-primary mt-8 capitalize" href="/portfolio" aria-label="View all works">
-              <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke="currentcolor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 12h6"></path><path d="M12 9v6"></path><path d="M4 6V5a1 1 0 011-1h1m5 0h2m5 0h1a1 1 0 011 1v1m0 5v2m0 5v1a1 1 0 01-1 1h-1m-5 0h-2m-5 0H5a1 1 0 01-1-1v-1m0-5v-2m0-5"></path></svg>
-              {recent_posts.button_label}
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a class="btn btn-primary" href="/portfolio">See selected work</a>
+            <a class="arrow-link" href="/blog">
+              Read the writing
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </div>
         </div>
+
+        {author?.data.image && (
+          <figure class="hidden lg:block">
+            <AstroImage
+              class="w-full aspect-[4/5] object-cover grayscale-[35%] border border-rule dark:border-rule-dark"
+              src={author.data.image}
+              alt={`Portrait of ${author.data.title}`}
+              width={340}
+              height={425}
+              position="top"
+              loading="lazy"
+              densities={[1, 2]}
+            />
+            <figcaption class="label mt-3">Builder, cyclist, climber.</figcaption>
+          </figure>
+        )}
       </div>
-    </section>
-  )}
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section class="pb-16 md:pb-24">
+    <div class="container">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <a class="arrow-link" href="/portfolio">
+          All projects
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      {leadProject && <ProjectCard post={leadProject} size="lg" loading="eager" fetchpriority="high" />}
+
+      <div class="grid gap-x-8 gap-y-12 md:grid-cols-3 mt-14">
+        {moreProjects.map((post) => <ProjectCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section class="py-16 md:py-24 bg-paper dark:bg-[#15171a] border-y border-rule dark:border-rule-dark">
+    <div class="container">
+      <div class="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+        <div>
+          <div class="section-head mb-2!">
+            <h2>Recent writing</h2>
+            <a class="arrow-link" href="/blog">
+              All writing
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          {recentPosts.map((post) => <PostListItem post={post} headingLevel="h3" />)}
+        </div>
+
+        <aside class="lg:pt-2">
+          <h2 class="text-xl md:text-[1.35rem] mb-1">Browse by topic</h2>
+          <ul>
+            {(Object.keys(topics) as TopicSlug[]).map((slug) => (
+              <li class="py-6 border-b border-rule dark:border-rule-dark">
+                <a class="group block" href={`/blog/topics/${slug}`}>
+                  <span class="flex items-baseline justify-between gap-4">
+                    <span class="font-primary text-[1.4rem] font-medium text-dark dark:text-white group-hover:text-primary dark:group-hover:text-primary-dark">{topics[slug].title}</span>
+                    <span class="label">{topicCounts[slug]} posts</span>
+                  </span>
+                  <span class="block mt-1.5 text-gray dark:text-gray-dark">{topics[slug].description}</span>
+                </a>
+                {latestByTopic[slug] && (
+                  <p class="mt-3 mb-0 text-[0.95rem]">
+                    <span class="text-gray dark:text-gray-dark">Latest: </span>
+                    <a class="font-medium text-dark dark:text-white underline decoration-rule dark:decoration-rule-dark underline-offset-4 hover:text-primary dark:hover:text-primary-dark hover:decoration-current" href={`/blog/${latestByTopic[slug]!.id}`}>{latestByTopic[slug]!.data.title.trim()}</a>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities + contact -->
+  <section class="py-16 md:py-24">
+    <div class="container">
+      <div class="grid gap-10 lg:grid-cols-[18rem_1fr] lg:gap-16">
+        <h2 class="text-2xl md:text-[1.85rem] mb-0">What I work on</h2>
+        <dl class="border-t border-dark dark:border-white/70">
+          {capabilities.map((item) => (
+            <div class="grid gap-1 md:grid-cols-[16rem_1fr] md:gap-8 py-5 border-b border-rule dark:border-rule-dark">
+              <dt class="font-medium text-dark dark:text-white">{item.title}</dt>
+              <dd class="mb-0">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="mt-20 md:mt-28 max-w-3xl">
+        <p class="font-primary text-[1.9rem] md:text-[2.6rem] leading-[1.15] tracking-[-0.015em] text-dark dark:text-white mb-6 text-balance">
+          Have a project, or a question about a place you care about?
+        </p>
+        <p class="mb-0 text-lg">
+          <a class="arrow-link text-lg" href="/contact">
+            Get in touch
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
 </Layout>

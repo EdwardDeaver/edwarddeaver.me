@@ -18,7 +18,7 @@ I produced a proof of concept snow plow mapping website for The City of Syracuse
 
 A high-level overview of this project can be found on the Syracuse Innovation Team blog [here](http://www.innovatesyracuse.com/blog/snowplowmap) and a more technical version [here](http://www.innovatesyracuse.com/blog/snowplowmapdevelopment?ref=edwarddeaver.me).
 
-<AstroImage src="assets/blog/snow+plow+map.png" alt="A map of the city of Syracuse with the streets colored of when they were plowed. " width={599} height={505} caption="A map of the city of Syracuse with the streets colored of when they were plowed. " />
+<AstroImage src="assets/blog/snow+plow+map.png" alt="A map of the city of Syracuse with the streets colored of when they were plowed." width={599} height={505} caption="A map of the city of Syracuse with the streets colored of when they were plowed. " />
 
 ## Introduction
 
@@ -49,21 +49,21 @@ Planning was a two-part process: Assessment and GIS research. Assessment started
 
 <AstroImage src="assets/blog/Whiteboard2.png" alt="Whiteboard covered with various handwritten technical notes and diagrams in multiple colors including pink, orange, green, blue, and black. The content includes flowcharts, database and REST API schemas, server write capacity calculations, potential error handling questions, and a folder structure for a mapping application. There are also timelines and data flow paths sketched out. On the right side, part of a map and a photo of smiling children in a blue holder are visible." width={2000} height={972} />
 
-<AstroImage src="assets/blog/Whiteboard3.png" alt="Alt text: Whiteboard filled with a mix of hand-drawn maps, tables, and notes in various colors including black, red, blue, green, orange, and purple. A grid-based street map is sketched prominently in black with labeled roads and time annotations. There's a table on the left with columns labeled &#x22;Truck ID&#x22; and &#x22;Time,&#x22; and another table at the bottom listing violations by date. Annotations include terms like “Driving,” “Salt,” “Plow,” and “Salt+Plow” in blue, and phrases such as “join to street ID,” “Fishnet,” and “Display street grid.” The content suggests traffic, vehicle tracking, and geospatial analysis concepts." width={2000} height={972} />
+<AstroImage src="assets/blog/Whiteboard3.png" alt="Whiteboard filled with a mix of hand-drawn maps, tables, and notes in various colors including black, red, blue, green, orange, and purple. A grid-based street map is sketched prominently in black with labeled roads and time annotations. There's a table on the left with columns labeled &#x22;Truck ID&#x22; and &#x22;Time,&#x22; and another table at the bottom listing violations by date. Annotations include terms like “Driving,” “Salt,” “Plow,” and “Salt+Plow” in blue, and phrases such as “join to street ID,” “Fishnet,” and “Display street grid.” The content suggests traffic, vehicle tracking, and geospatial analysis concepts." width={2000} height={972} />
 
 ## Development
 
 The development process took the form of a modified agile workflow with small proof of concepts being produced and eventually combined for a larger product. The development process was also an experiment for using Amazon’s AWS(EC2) as a development environment alongside using other Amazon services for the stack: DynamoDB(NoSQL) for the database and S3 for static site hosting (Like Google Drive, or GitHub). 
 
-<AstroImage src="assets/blog/Screenshot 2025-09-15 at 2.21.30 PM.png" alt="AWS Product icons " width={1198} height={332} />
+<AstroImage src="assets/blog/Screenshot 2025-09-15 at 2.21.30 PM.png" alt="AWS service icons for S3, EC2 and DynamoDB" width={1198} height={332} />
 
 The first step using the City Streets 2011 KML (file format used to display geographic data) found at [data.syr.gov](https://data.syr.gov) was to convert the four corner street addresses of a block for a CITYST\_ID block into usable geocoordinates (geocoding). This created 4 unique points that could be combined to form a polygon shape for a specific city block. Then those pairs of points would be stored in arrays per CITYST\_ID.
 
-<AstroImage src="assets/blog/WadsworthStTable.png" alt="Wadsworth ST in a table" width={1702} height={741} />
+<AstroImage src="assets/blog/WadsworthStTable.png" alt="Spreadsheet of Syracuse street blocks with CITYST_ID, address ranges and street names, with a Wadsworth St row highlighted" width={1702} height={741} />
 
 This process allowed the creation of visualizations of the geofences and filtering of them before they were implemented into a larger program. The program was designed so that the geofences were fed into a Geofencing server, [Tile38](https://tile38.com/?ref=edwarddeaver.me), and then sent to a message broker, [RabbitMQ](https://www.rabbitmq.com/?ref=edwarddeaver.me). From there, a Python program would listen to the broker to make updates to a DynamoDB database. 
 
-<AstroImage src="assets/blog/FilteredGeofences.png" alt="Filtering geofences" width={2000} height={506} />
+<AstroImage src="assets/blog/FilteredGeofences.png" alt="Map of Syracuse geofences before and after filtering: START shows stray red lines spanning the region, END shows a clean street grid" width={2000} height={506} />
 
 In order for the system to map the street data coming from the server-side messages to the front end, the system must establish a universal primary key: CITYST\_ID from the initial KML file. Within the DynamoDB database, the live street data had its own table with the primary key of CITYST\_ID. The idea was Tile38 would have webhooks named after the CITYST\_ID of the geofence they represented. So when the webhook was triggered the system would know a vehicle was in that geofence.
 

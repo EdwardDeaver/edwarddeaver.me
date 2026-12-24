@@ -1,0 +1,32 @@
+---
+import { formatDate } from "@src/utils/formatDate";
+import { readingTime } from "@src/utils/readingTime";
+import { cleanTitle, postTopic, topics } from "@src/utils/topics";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  /** Hide the topic label (e.g. on a single-topic page). */
+  hideTopic?: boolean;
+  headingLevel?: "h2" | "h3";
+}
+const { post, hideTopic, headingLevel = "h2" } = Astro.props;
+const Heading = headingLevel;
+
+const { title, description, date } = post.data;
+const topic = topics[postTopic(post)];
+const minutes = readingTime(post.body ?? "").replace(/^0/, "").replace("mins", "min");
+---
+
+<article class="group relative grid gap-2 md:grid-cols-[9rem_1fr] md:gap-8 py-7 border-b border-rule dark:border-rule-dark">
+  <time class="label md:pt-2" datetime={date.toISOString()}>{formatDate(date)}</time>
+  <div class="max-w-2xl">
+    <Heading class="text-[1.45rem] md:text-[1.7rem] leading-tight mb-2">
+      <a class="text-dark dark:text-white after:absolute after:inset-0 group-hover:text-primary dark:group-hover:text-primary-dark" href={`/blog/${post.id}`}>
+        {cleanTitle(title)}
+      </a>
+    </Heading>
+    <p class="mb-0 line-clamp-3 text-pretty">{description}</p>
+    <p class="label mt-3 mb-0">{hideTopic ? minutes : `${topic.label} · ${minutes}`}</p>
+  </div>
+</article>

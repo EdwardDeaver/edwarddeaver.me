@@ -1,0 +1,40 @@
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+body::-webkit-scrollbar-thumb {
+  border-radius: 16px;
+  background: #cfc8bb;
+}
+.dark body::-webkit-scrollbar-thumb {
+  background: #2a2e34;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: #a59d8f;
+}
+.dark body::-webkit-scrollbar-thumb:hover {
+  background: #3a3f46;
+}
+
+html {
+  @apply overflow-x-hidden;
+}
+
+/* update container */
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1280px !important;
+  }
+}
+
+/* stretched link */
+.stretched-link::after {
+  content: "";
+  @apply z-10 absolute inset-0 bg-transparent pointer-events-auto;
+}
+
+.bg-section {
+  @apply relative border-t border-rule dark:border-rule-dark;
+}

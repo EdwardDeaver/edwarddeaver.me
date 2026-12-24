@@ -3,7 +3,7 @@ const { heading } = Astro.props;
 ---
 
 <li class="grid gap-2">
-  <a data-toc-link class="font-medium text-sm [&:is(.active)]:text-primary dark:[&:is(.active)]:text-primary-dark hover:underline line-clamp-2" href={'#' + heading.slug}>
+  <a data-toc-link class="font-medium text-sm [.active]:text-primary dark:[.active]:text-primary-dark hover:underline line-clamp-2" href={'#' + heading.slug}>
     {heading.text}
   </a>
   {
