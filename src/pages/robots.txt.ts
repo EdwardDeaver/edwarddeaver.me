@@ -19,6 +19,9 @@ const aiBots = [
 export const GET: APIRoute = ({ site }) => {
   const body = [
     "User-agent: *",
+    // Content Signals (contentsignals.org): yes to search, AI answers and AI training,
+    // matching the Allow rules below. Set any to "no" to opt out of that use.
+    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
     "Allow: /",
     "",
     ...aiBots.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),

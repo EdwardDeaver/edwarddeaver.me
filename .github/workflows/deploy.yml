@@ -43,9 +43,11 @@ jobs:
         working-directory: ${{ env.BUILD_PATH }}
 
       - name: Build with Astro
+        # Pages reports the origin as http:// while Cloudflare (not GitHub) serves HTTPS,
+        # so force https or canonical, og:url, sitemap and llms.txt links come out as http.
         run: |
           npx --no-install astro build \
-            --site "${{ steps.pages.outputs.origin }}" \
+            --site "$(echo '${{ steps.pages.outputs.origin }}' | sed 's|^http://|https://|')" \
             --base "${{ steps.pages.outputs.base_path }}"
         working-directory: ${{ env.BUILD_PATH }}
 
