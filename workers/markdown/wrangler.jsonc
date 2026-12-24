@@ -1,0 +1,11 @@
+// Cloudflare Worker that answers "Accept: text/markdown" requests on edwarddeaver.me
+// with the site's existing markdown copies. The site itself is hosted on GitHub Pages.
+// Deploy from this folder: npx wrangler deploy
+{
+  "name": "edwarddeaver-markdown",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "edwarddeaver.me/*", "zone_name": "edwarddeaver.me" }],
+  // Builds and uploads nothing else; the site's own build is unaffected.
+  "workers_dev": false
+}
