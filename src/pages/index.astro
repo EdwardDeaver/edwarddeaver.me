@@ -4,7 +4,7 @@ import PostListItem from "@components/PostListItem.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import Layout from "@layouts/Layout.astro";
 import { jsonLdGraph, personSchema, websiteSchema } from "@src/utils/seo";
-import { postTopic, topics, type TopicSlug } from "@src/utils/topics";
+import { postTopic, topicCounts as countTopics, topics, type TopicSlug } from "@src/utils/topics";
 
 import type { CollectionEntry } from "astro:content";
 import { getCollection, getEntry } from "astro:content";
@@ -28,10 +28,7 @@ const recentPosts = posts.slice(0, 5);
 const latestByTopic = Object.fromEntries(
   (Object.keys(topics) as TopicSlug[]).map((slug) => [slug, posts.find((p) => postTopic(p) === slug)])
 ) as Record<TopicSlug, CollectionEntry<"blog"> | undefined>;
-const topicCounts = posts.reduce(
-  (counts, post) => ({ ...counts, [postTopic(post)]: counts[postTopic(post)] + 1 }),
-  { cities: 0, technology: 0 } as Record<TopicSlug, number>
-);
+const topicCounts = countTopics(posts);
 
 const capabilities = [
   { title: "Interactive installations", text: "LED, sound, and physical computing pieces that respond to people and live data." },
