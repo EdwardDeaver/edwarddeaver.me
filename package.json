@@ -1,10 +1,9 @@
 {
-  "name": "qurno-astro",
+  "name": "A New Astro",
   "type": "module",
-  "author": "Platol",
-  "description": "Packages For Qurno AstroJS Template",
-  "version": "1.0.0",
-  "license": "Themeforest Standard Licence",
+  "author": "Platol, Edward",
+  "description": "Packages For AstrocSite",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
