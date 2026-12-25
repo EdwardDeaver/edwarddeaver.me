@@ -4,7 +4,7 @@ import { settings } from "@config/site.config.json";
 import Pagination from "@components/Pagination.astro";
 import WritingIndex from "@components/WritingIndex.astro";
 import Layout from "@layouts/Layout.astro";
-import { postTopic } from "@src/utils/topics";
+import { topicCounts } from "@src/utils/topics";
 
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
@@ -17,11 +17,7 @@ export async function getStaticPaths() {
 
   const postsPerPage: number = settings?.pagination || 6;
   const totalPages: number = Math.ceil(allPosts.length / postsPerPage);
-  const counts = {
-    all: allPosts.length,
-    cities: allPosts.filter((p) => postTopic(p) === "cities").length,
-    technology: allPosts.filter((p) => postTopic(p) === "technology").length,
-  };
+  const counts = topicCounts(allPosts);
 
   return Array.from({ length: totalPages }, (_, i) => {
     const currentPage = i + 1;
@@ -44,7 +40,7 @@ const { currentPagesPost, totalPages, currentPage, counts } = Astro.props;
   <WritingIndex
     posts={currentPagesPost}
     counts={counts}
-    title="Notes on cities, technology, and making things"
+    title="Notes on cities, technology, cycling, and making things"
     description={`Page ${currentPage} of ${totalPages}.`}
   >
     <Pagination totalPages={totalPages} currentPage={currentPage} section="blog" />

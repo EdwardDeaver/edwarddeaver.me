@@ -1,7 +1,7 @@
 ---
 import WritingIndex from "@components/WritingIndex.astro";
 import Layout from "@layouts/Layout.astro";
-import { postTopic } from "@src/utils/topics";
+import { topicCounts } from "@src/utils/topics";
 
 import { getCollection } from "astro:content";
 
@@ -9,21 +9,17 @@ const posts = (await getCollection("blog"))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const counts = {
-  all: posts.length,
-  cities: posts.filter((p) => postTopic(p) === "cities").length,
-  technology: posts.filter((p) => postTopic(p) === "technology").length,
-};
+const counts = topicCounts(posts);
 ---
 
 <Layout
   title="Writing — Edward Deaver"
-  description="Essays and notes by Edward Deaver on urban planning, civic technology, creative tech, and building things."
+  description="Essays and notes by Edward Deaver on urban planning, civic technology, creative tech, cycling, and building things."
 >
   <WritingIndex
     posts={posts}
     counts={counts}
-    title="Notes on cities, technology, and making things"
-    description="Essays on urban planning and civic life, alongside build logs and reflections from projects in creative technology."
+    title="Notes on cities, technology, cycling, and making things"
+    description="Essays on urban planning and civic life, alongside build logs from creative technology projects and the bike shop."
   />
 </Layout>
