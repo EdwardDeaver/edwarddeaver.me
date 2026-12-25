@@ -26,7 +26,7 @@
   "settings": {
     "homepage_post_count": 5,
     "pagination": 6,
-    "copyright": "© 2025 Edward Deaver. All rights reserved.",
+    "copyright": "© {year} Edward Deaver. All rights reserved.",
     "portfolio_post_page_amount": 10
   }
 }

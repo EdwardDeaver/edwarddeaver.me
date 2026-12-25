@@ -85,7 +85,7 @@ export async function postBodyMarkdown(post: Post): Promise<string> {
 
 /** Full markdown document for a post: title, metadata, then body. */
 export async function postMarkdown(post: Post, base: PostBase): Promise<string> {
-  const { title, description, date, categories, tags } = post.data;
+  const { title, description, date, updated, categories, tags } = post.data;
   return [
     `# ${title}`,
     "",
@@ -93,6 +93,7 @@ export async function postMarkdown(post: Post, base: PostBase): Promise<string> 
     "",
     `- URL: ${absoluteUrl(`/${base}/${post.id}/`)}`,
     `- Published: ${date.toISOString().slice(0, 10)}`,
+    ...(updated ? [`- Updated: ${updated.toISOString().slice(0, 10)}`] : []),
     categories.length ? `- Categories: ${categories.join(", ")}` : "",
     tags.length ? `- Tags: ${tags.join(", ")}` : "",
     "",

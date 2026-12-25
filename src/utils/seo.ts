@@ -74,7 +74,7 @@ export async function postSchema(
   path: string,
   type: "BlogPosting" | "CreativeWork"
 ) {
-  const { title, description, image, date, tags, categories } = post.data;
+  const { title, description, image, date, updated, tags, categories } = post.data;
   const url = absoluteUrl(path);
   return {
     "@type": type,
@@ -85,6 +85,7 @@ export async function postSchema(
     url,
     mainEntityOfPage: url,
     datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
     image: await shareImageUrl(image),
     author: { "@id": absoluteUrl("/#person"), "@type": "Person", name: post.data.author },
     publisher: { "@id": absoluteUrl("/#person") },
