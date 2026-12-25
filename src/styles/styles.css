@@ -21,11 +21,102 @@
 
 @import "tailwindcss/utilities.css" layer(utilities);
 
-@plugin "tailwind-bootstrap-grid" {
-  /* Bootstrap-style .container/.row/.col-* grid. Max widths match the
-     Tailwind screens (the 2xl cap of 1280px is set in base.css). */
-  container_max_widths: "sm", "640px", "md", "768px", "lg", "1024px", "xl", "1280px", "2xl", "1536px";
-  grid_gutters: 0, 0, 1, ".5rem", 2, "1rem", 3, "1.5rem", 4, "2rem", 5, "2.75rem", 6, "3.25rem";
+/* Bootstrap-style grid: .container, .row, .col-{1-12} and .g/gx/gy-{0-6} gutters.
+   Replaces the tailwind-bootstrap-grid plugin (which pulled in an old, vulnerable
+   zod) with the same rules. As utilities they work with breakpoints (lg:col-10). */
+@utility container {
+  margin-inline: auto;
+  padding-inline: var(--bs-gutter-x, calc(1.5rem / 2));
+}
+@utility row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(var(--bs-gutter-y) * -1);
+  margin-inline: calc(var(--bs-gutter-x) / -2);
+  & > * {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: calc(var(--bs-gutter-x) / 2);
+    margin-top: var(--bs-gutter-y);
+  }
+}
+@utility col-* {
+  flex: 0 0 auto;
+  width: calc(100% / 12 * --value(integer));
+}
+@utility g-0 {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+}
+@utility gx-0 {
+  --bs-gutter-x: 0;
+}
+@utility gy-0 {
+  --bs-gutter-y: 0;
+}
+@utility g-1 {
+  --bs-gutter-x: .5rem;
+  --bs-gutter-y: .5rem;
+}
+@utility gx-1 {
+  --bs-gutter-x: .5rem;
+}
+@utility gy-1 {
+  --bs-gutter-y: .5rem;
+}
+@utility g-2 {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+@utility gx-2 {
+  --bs-gutter-x: 1rem;
+}
+@utility gy-2 {
+  --bs-gutter-y: 1rem;
+}
+@utility g-3 {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+@utility gx-3 {
+  --bs-gutter-x: 1.5rem;
+}
+@utility gy-3 {
+  --bs-gutter-y: 1.5rem;
+}
+@utility g-4 {
+  --bs-gutter-x: 2rem;
+  --bs-gutter-y: 2rem;
+}
+@utility gx-4 {
+  --bs-gutter-x: 2rem;
+}
+@utility gy-4 {
+  --bs-gutter-y: 2rem;
+}
+@utility g-5 {
+  --bs-gutter-x: 2.75rem;
+  --bs-gutter-y: 2.75rem;
+}
+@utility gx-5 {
+  --bs-gutter-x: 2.75rem;
+}
+@utility gy-5 {
+  --bs-gutter-y: 2.75rem;
+}
+@utility g-6 {
+  --bs-gutter-x: 3.25rem;
+  --bs-gutter-y: 3.25rem;
+}
+@utility gx-6 {
+  --bs-gutter-x: 3.25rem;
+}
+@utility gy-6 {
+  --bs-gutter-y: 3.25rem;
 }
 
 /* Dark mode is toggled by a `.dark` class on <html>. Written as an ancestor

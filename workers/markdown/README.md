@@ -14,10 +14,14 @@ to GitHub Pages unchanged.
 
 ## Deploy
 
+The Worker has its own `package.json`, so Wrangler (and the esbuild it uses)
+stays out of the site's dependencies.
+
 ```sh
 cd workers/markdown
+npm install            # once; installs Wrangler here only
 npx wrangler login     # once
-npx wrangler deploy
+npm run deploy
 ```
 
 The DNS records for `edwarddeaver.me` must be Proxied (orange cloud) for the
