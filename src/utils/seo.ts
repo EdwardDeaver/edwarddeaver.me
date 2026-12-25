@@ -53,6 +53,39 @@ export async function personSchema(author?: CollectionEntry<"author">) {
       "Creative technologist building immersive installations, hardware/software systems, and web APIs.",
     image: await shareImageUrl(author?.data.image),
     sameAs,
+    // From the About page; keep in step with it.
+    worksFor: {
+      "@type": "CollegeOrUniversity",
+      name: "Syracuse University",
+      url: "https://www.syracuse.edu/",
+    },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Full Stack Web Developer",
+    },
+    knowsAbout: [
+      "Creative technology",
+      "Augmented reality",
+      "Virtual reality",
+      "WebXR",
+      "Interactive installations",
+      "Creative coding",
+      "Electromechanical and MIDI instruments",
+      "Internet of Things",
+      "Data visualization",
+      "Civic technology",
+      "Urban planning",
+      "Python",
+      "JavaScript",
+      "C++",
+      "FastAPI",
+      "React",
+      "openFrameworks",
+      "Max/MSP",
+      "Arduino",
+      "Raspberry Pi",
+      "TikTok Effect House",
+    ],
   };
 }
 

@@ -12,6 +12,7 @@ import SocialShare from "@components/SocialShare.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Layout from "@layouts/Layout.astro";
 import { jsonLdGraph, personSchema, postSchema, shareImageUrl } from "@src/utils/seo";
+import { videoSchemas } from "@src/utils/video";
 
 export async function getStaticPaths() {
   const allPosts: CollectionEntry<"blog">[] = (await getCollection("blog")).sort(
@@ -37,7 +38,7 @@ export async function getStaticPaths() {
 
 const { post, currentAuthor, newer, older } = Astro.props;
 
-const { title, description, image, date, author, tags, categories } = post.data;
+const { title, description, image, date, updated, author, tags, categories } = post.data;
 const keywords = [...tags, ...categories].join(", ");
 const postSlug = "/blog/" + post.id;
 const postReadingTime = readingTime(post.body ?? "").replace(/^0/, "");
@@ -47,13 +48,18 @@ const topic = topics[topicSlug];
 const { Content, headings } = await render(post);
 const authorBio = await markdownify(currentAuthor?.body ?? "");
 const ogImage = await shareImageUrl(image);
+const videos = await videoSchemas(post, postSlug + "/");
 const jsonLd = jsonLdGraph(
-  await postSchema(post, postSlug + "/", "BlogPosting"),
+  {
+    ...(await postSchema(post, postSlug + "/", "BlogPosting")),
+    ...(videos.length ? { video: videos.map((v) => ({ "@id": v["@id"] })) } : {}),
+  },
+  ...videos,
   await personSchema(currentAuthor)
 );
 ---
 
-<Layout title={cleanTitle(title)} description={description} image={ogImage} author={author} keywords={keywords} jsonLd={jsonLd} markdownUrl={post.data.draft ? undefined : `/blog/${post.id}.md`}>
+<Layout title={cleanTitle(title)} description={description} image={ogImage} author={author} keywords={keywords} jsonLd={jsonLd} markdownUrl={post.data.draft ? undefined : `/blog/${post.id}.md`} ogType="article" publishedTime={date} modifiedTime={updated}>
   <article>
     <header class="container pt-12 md:pt-20">
       <div class="mx-auto max-w-[44rem]">

@@ -30,6 +30,19 @@
       @apply max-w-[360px] mx-auto;
     }
   }
+  /* Collapsible transcript under a video (Video.astro). Sits close to the player. */
+  .video-embed:has(+ .video-transcript) {
+    @apply mb-2;
+  }
+  .video-transcript {
+    @apply text-sm;
+    & summary {
+      @apply cursor-pointer text-gray dark:text-gray-dark;
+    }
+    & p {
+      @apply mt-2;
+    }
+  }
   .link-preview {
     @apply transition-all duration-300 hover:opacity-90 sm:flex-row! rounded-lg! bg-white dark:bg-dark-dark w-full! justify-between border border-primary/30 dark:border-primary-dark/15 shadow-sm;
 
