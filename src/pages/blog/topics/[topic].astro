@@ -1,7 +1,7 @@
 ---
 import WritingIndex from "@components/WritingIndex.astro";
 import Layout from "@layouts/Layout.astro";
-import { postTopic, topics, type TopicSlug } from "@src/utils/topics";
+import { postTopic, topicCounts, topics, type TopicSlug } from "@src/utils/topics";
 
 import { getCollection } from "astro:content";
 
@@ -15,11 +15,7 @@ const allPosts = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const posts = allPosts.filter((p) => postTopic(p) === topic);
 
-const counts = {
-  all: allPosts.length,
-  cities: allPosts.filter((p) => postTopic(p) === "cities").length,
-  technology: allPosts.filter((p) => postTopic(p) === "technology").length,
-};
+const counts = topicCounts(allPosts);
 const { title, description } = topics[topic];
 ---
 

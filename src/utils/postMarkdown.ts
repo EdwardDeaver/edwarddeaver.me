@@ -46,6 +46,10 @@ export async function postBodyMarkdown(post: Post): Promise<string> {
         const transcript = videoTranscript(src);
         return transcript ? `${link}\n\n> **Transcript (auto-generated):** ${transcript}` : link;
       });
+      s = s.replace(tagRe("Datawrapper"), (tag) => {
+        const version = attr(tag, "version") ?? "1";
+        return `[${attr(tag, "label") ?? "Table"}: ${attr(tag, "title") ?? "Datawrapper"}](https://datawrapper.dwcdn.net/${attr(tag, "id")}/${version}/)`;
+      });
       s = s.replace(tagRe("Vimeo"), (tag) => `[Vimeo video](https://vimeo.com/${attr(tag, "id")})`);
       s = s.replace(tagRe("YouTube"), (tag) => `[YouTube video](https://www.youtube.com/watch?v=${attr(tag, "id")})`);
       s = s.replace(tagRe("LinkPreview"), (tag) => `<${attr(tag, "id")}>`);

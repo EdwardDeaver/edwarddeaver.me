@@ -1,0 +1,47 @@
+---
+/**
+ * Datawrapper chart/table embed (auto-imported into MDX).
+ *
+ *   <Datawrapper id="09znN" version={2} title="Final Build (for now)" height={1036} />
+ *
+ * Renders Datawrapper's responsive iframe; the script below resizes it to the
+ * chart's height, as Datawrapper's own embed code does (bundled once per page).
+ */
+interface Props {
+  /** Chart id from the Datawrapper URL, e.g. "09znN". */
+  id: string;
+  /** Published version number (the "/2/" in the URL). */
+  version?: number;
+  title: string;
+  /** Starting height in px, before the chart reports its real height. */
+  height?: number;
+  /** aria-label, e.g. "Table" or "Chart". */
+  label?: string;
+}
+
+const { id, version = 1, title, height = 400, label = "Table" } = Astro.props;
+const src = `https://datawrapper.dwcdn.net/${id}/${version}/`;
+---
+
+<iframe
+  title={title}
+  aria-label={label}
+  id={`datawrapper-chart-${id}`}
+  src={src}
+  scrolling="no"
+  loading="lazy"
+  style="width: 0; min-width: 100% !important; border: none;"
+  height={height}
+  data-external="1"></iframe>
+
+<script>
+  // Datawrapper posts its height to the parent page; apply it to the matching iframe.
+  window.addEventListener("message", (event) => {
+    const heights = event.data?.["datawrapper-height"];
+    if (!heights) return;
+    for (const frame of document.querySelectorAll("iframe")) {
+      if (frame.contentWindow !== event.source) continue;
+      for (const key in heights) frame.style.height = `${heights[key]}px`;
+    }
+  });
+</script>

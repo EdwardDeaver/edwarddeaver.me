@@ -16,8 +16,8 @@ const blogCollection = defineCollection({
     author: z.string(),
     categories: z.array(z.string()),
     tags: z.array(z.string()),
-    /** Optional: "cities" or "technology". Derived from categories/tags when omitted. */
-    topic: z.enum(["cities", "technology"]).optional(),
+    /** Optional: "cities", "technology" or "cycling". Derived from categories/tags when omitted. */
+    topic: z.enum(["cities", "technology", "cycling"]).optional(),
   }),
 });
 const portfolioCollection = defineCollection({

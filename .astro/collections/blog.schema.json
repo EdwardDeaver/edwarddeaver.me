@@ -44,7 +44,8 @@
       "type": "string",
       "enum": [
         "cities",
-        "technology"
+        "technology",
+        "cycling"
       ]
     },
     "$schema": {
