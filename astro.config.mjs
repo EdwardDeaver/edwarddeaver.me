@@ -32,8 +32,7 @@ export default defineConfig({
       },
     }),
     react(),
-    // home-03 is an unused template demo (noindex); keep it out of the sitemap.
-    sitemap({ filter: (page) => !page.includes("/home-03") }),
+    sitemap(),
     AutoImport({
       imports: [
         "@components/helpers/AstroImage.astro",

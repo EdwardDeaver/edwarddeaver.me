@@ -3,38 +3,15 @@
  * LLMs and feed readers: imports are dropped, site shortcodes become standard
  * markdown, and every link/image URL is made absolute.
  */
-import { existsSync, readFileSync } from "node:fs";
 import type { CollectionEntry } from "astro:content";
 import { absoluteUrl, shareImageUrl } from "@src/utils/seo";
+import { attr, tagRe, videoTranscript } from "@src/utils/video";
 
 export type Post = CollectionEntry<"blog"> | CollectionEntry<"portfolio">;
 export type PostBase = "blog" | "portfolio";
 
-/** Read a quoted (or {number}) JSX attribute value from a tag string. */
-const attr = (tag: string, name: string) =>
-  tag.match(new RegExp(`\\b${name}=(?:"([^"]*)"|'([^']*)'|\\{([^}]*)\\})`))?.slice(1).find((v) => v !== undefined);
-
-/** Regex for a self-closing JSX tag; quoted/braced attribute values may contain ">". */
-const tagRe = (name: string) =>
-  new RegExp(`<${name}\\b(?:"[^"]*"|'[^']*'|\\{[^}]*\\}|[^>"'{])*\\/>`, "g");
-
 /** Root-relative ("/media/x.mp4") or already-absolute URL -> absolute URL. */
 const abs = (url: string) => (/^https?:\/\//.test(url) ? url : absoluteUrl(url));
-
-/**
- * Plain-text transcript of a self-hosted video from its generated captions
- * (public/media/captions/<name>.vtt, see scripts/generate-captions.sh), if any.
- */
-function videoTranscript(src: string): string | undefined {
-  const vtt = src.replace(/^\/media\/(.+)\.mp4$/, "public/media/captions/$1.vtt");
-  if (vtt === src || !existsSync(vtt)) return undefined;
-  return readFileSync(vtt, "utf-8")
-    .split(/\r?\n/)
-    .filter((line) => line && line !== "WEBVTT" && !line.includes("-->"))
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 /** Replace every match of a regex using an async replacer. */
 async function replaceAsync(input: string, re: RegExp, fn: (m: string) => Promise<string>) {

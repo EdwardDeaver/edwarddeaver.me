@@ -12,15 +12,28 @@ interface Props {
   jsonLd?: string;
   /** Root-relative URL of a plain-markdown copy of this page, if any. */
   markdownUrl?: string;
+  /** Open Graph type: "website" (default), "article" for posts, "profile" for the about page. */
+  ogType?: "website" | "article" | "profile";
+  /** For articles: first published and last modified dates (article:published_time / modified_time). */
+  publishedTime?: Date;
+  modifiedTime?: Date;
 }
 
 import { favicon, metadata } from "@config/site.config.json";
 import { ClientRouter } from "astro:transitions";
 import { shareImageUrl } from "@src/utils/seo";
 
-const { title, meta_title, description, author, image, keywords, noindex, canonical, jsonLd, markdownUrl } = Astro.props;
+const {
+  title, meta_title, description, author, image, keywords, noindex, canonical, jsonLd, markdownUrl,
+  ogType = "website", publishedTime, modifiedTime,
+} = Astro.props;
 
-const meta_page_title = meta_title ? meta_title : title ? title : metadata.title;
+const meta_page_title = (meta_title ? meta_title : title ? title : metadata.title).trim();
+// Browser/search title: add the site name ("Exploring WebXR | Edward Deaver") unless
+// the title already has it. og:title and twitter:title keep the plain page title.
+const document_title = meta_page_title.includes(metadata.title)
+  ? meta_page_title
+  : `${meta_page_title} | ${metadata.title}`;
 const meta_description = description ? description : metadata.description;
 // Share image: the page's own image, else the site default (as a 1200x630
 // card). Local asset paths are resolved to absolute optimized URLs.
@@ -58,14 +71,19 @@ import "@styles/styles.css";
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{meta_page_title}</title>
+    <title>{document_title}</title>
 
     <meta name="keywords" content={keywords ? keywords : metadata.keywords} />
     <meta name="author" content={author ? author : metadata.author} />
     <meta name="description" content={meta_description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={metadata.title} />
     <meta property="og:title" content={meta_page_title} />
     <meta property="og:description" content={meta_description} />
     <meta property="og:image" content={og_image} />
+    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {ogType === "article" && (modifiedTime ?? publishedTime) && <meta property="article:modified_time" content={(modifiedTime ?? publishedTime)!.toISOString()} />}
+    {ogType === "article" && <meta property="article:author" content={author ? author : metadata.author} />}
 
     <meta name="twitter:title" content={meta_page_title} />
     <meta name="twitter:image" content={og_image} />
