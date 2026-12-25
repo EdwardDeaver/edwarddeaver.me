@@ -38,6 +38,7 @@ export default defineConfig({
         "@components/helpers/AstroImage.astro",
         "@components/shortcodes/Callout.astro",
         "@components/shortcodes/Video.astro",
+        "@components/shortcodes/Datawrapper.astro",
         {
           "astro-embed": ["LinkPreview", "YouTube", "Vimeo"],
         },
