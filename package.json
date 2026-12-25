@@ -28,8 +28,7 @@
     "astro-expressive-code": "^0.44.4",
     "github-slugger": "^2.0.0",
     "marked": "^18.4.2",
-    "tailwindcss": "^4.3.5",
-    "wrangler": "^4.176.2"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -40,9 +39,7 @@
     "node": ">=26"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true,
-    "fsevents@2.3.3": true,
-    "workerd@1.20261217.1": true
+    "fsevents@2.3.3": true
   },
   "overrides": {
     "css-select": "^7.0.0",

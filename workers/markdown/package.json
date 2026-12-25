@@ -1,0 +1,17 @@
+{
+  "name": "edwarddeaver-markdown-worker",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that serves markdown copies of edwarddeaver.me pages to agents. Separate from the site build.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261217.1": true
+  }
+}
