@@ -11,14 +11,18 @@
  * If public/media/<name>.hevc.mp4 exists (e.g. a 4K HEVC copy next to a 1080p
  * H.264 original), it is offered after AV1, on large screens only by default.
  * If public/media/captions/<name>.vtt exists (see scripts/generate-captions.sh),
- * it is added as an English captions track unless `captions` is passed.
+ * it is added as an English captions track unless `captions` is passed, and its
+ * text is shown below the player as a collapsible transcript (in the page HTML,
+ * so search engines and AI tools can read it). Pass transcript={false} to hide it.
  */
 import { existsSync } from "node:fs";
+import { videoTranscript } from "@src/utils/video";
 import VideoPlayer, { type Props as PlayerProps } from "./VideoPlayer";
 
-type Props = PlayerProps & { class?: string };
+type Props = PlayerProps & { class?: string; transcript?: boolean };
 
-const { class: className, ...props } = Astro.props;
+const { class: className, transcript: showTranscript = true, ...props } = Astro.props;
+const transcript = showTranscript ? videoTranscript(props.src) : undefined;
 const av1Path = props.src.replace(/\.mp4$/, ".av1.mp4");
 const av1Src =
   !props.av1Src && av1Path !== props.src && existsSync(`public${av1Path}`) ? av1Path : props.av1Src;
@@ -56,3 +60,9 @@ const vertical = (() => {
     captions={captions?.map((c) => ({ ...c, src: withBase(c.src) }))}
   />
 </div>
+{transcript && (
+  <details class="video-transcript">
+    <summary>Transcript (auto-generated)</summary>
+    <p>{transcript}</p>
+  </details>
+)}

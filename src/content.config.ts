@@ -7,10 +7,12 @@ const blogCollection = defineCollection({
   schema: z.object({
     draft: z.boolean().optional(),
     featured: z.boolean().optional(),
-    title: z.string(),
-    description: z.string(),
+    title: z.string().trim(),
+    description: z.string().trim(),
     image: z.string().optional(),
     date: z.date(),
+    /** Optional: when the post was last meaningfully changed. Used for dateModified; defaults to date. */
+    updated: z.date().optional(),
     author: z.string(),
     categories: z.array(z.string()),
     tags: z.array(z.string()),
@@ -23,10 +25,12 @@ const portfolioCollection = defineCollection({
   schema: z.object({
     draft: z.boolean().optional(),
     featured: z.boolean().optional(),
-    title: z.string(),
-    description: z.string(),
+    title: z.string().trim(),
+    description: z.string().trim(),
     image: z.string().optional(),
     date: z.date(),
+    /** Optional: when the post was last meaningfully changed. Used for dateModified; defaults to date. */
+    updated: z.date().optional(),
     author: z.string(),
     categories: z.array(z.string()),
     tags: z.array(z.string()),

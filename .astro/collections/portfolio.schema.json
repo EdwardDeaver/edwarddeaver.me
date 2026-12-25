@@ -21,6 +21,10 @@
       "type": "string",
       "format": "date-time"
     },
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    },
     "author": {
       "type": "string"
     },

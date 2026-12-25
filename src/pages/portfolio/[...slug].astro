@@ -11,6 +11,7 @@ import SocialShare from "@components/SocialShare.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Layout from "@layouts/Layout.astro";
 import { jsonLdGraph, personSchema, postSchema, shareImageUrl } from "@src/utils/seo";
+import { videoSchemas } from "@src/utils/video";
 
 export async function getStaticPaths() {
   const allPosts: CollectionEntry<"portfolio">[] = (await getCollection("portfolio")).sort(
@@ -34,19 +35,24 @@ export async function getStaticPaths() {
 
 const { post, currentAuthor, nextProjects } = Astro.props;
 
-const { title, description, image, date, author, tags, categories } = post.data;
+const { title, description, image, date, updated, author, tags, categories } = post.data;
 const keywords = [...tags, ...categories].join(", ");
 const postSlug = "/portfolio/" + post.id;
 
 const { Content, headings } = await render(post);
 const ogImage = await shareImageUrl(image);
+const videos = await videoSchemas(post, postSlug + "/");
 const jsonLd = jsonLdGraph(
-  await postSchema(post, postSlug + "/", "CreativeWork"),
+  {
+    ...(await postSchema(post, postSlug + "/", "CreativeWork")),
+    ...(videos.length ? { video: videos.map((v) => ({ "@id": v["@id"] })) } : {}),
+  },
+  ...videos,
   await personSchema(currentAuthor)
 );
 ---
 
-<Layout title={cleanTitle(title)} description={description} image={ogImage} author={author} keywords={keywords} jsonLd={jsonLd} markdownUrl={post.data.draft ? undefined : `/portfolio/${post.id}.md`}>
+<Layout title={cleanTitle(title)} description={description} image={ogImage} author={author} keywords={keywords} jsonLd={jsonLd} markdownUrl={post.data.draft ? undefined : `/portfolio/${post.id}.md`} ogType="article" publishedTime={date} modifiedTime={updated}>
   <article>
     <header class="container pt-12 md:pt-20">
       <a class="label inline-flex items-center gap-1.5 hover:text-dark dark:hover:text-white mb-8" href="/portfolio"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>All work</a>
