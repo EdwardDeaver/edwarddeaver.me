@@ -25,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     "Allow: /",
     "",
     ...aiBots.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
-    `Sitemap: ${new URL(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sitemap-index.xml`, site).href}`,
+    `Sitemap: ${new URL(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sitemap.xml`, site).href}`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
