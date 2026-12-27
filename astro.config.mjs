@@ -7,6 +7,7 @@ import astroExpressiveCode from "astro-expressive-code";
 import { defineConfig } from "astro/config";
 import config from "./src/config/site.config.json";
 import prefixBase from "./src/integrations/prefix-base.mjs";
+import singleSitemap from "./src/integrations/single-sitemap.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,6 +34,8 @@ export default defineConfig({
     }),
     react(),
     sitemap(),
+    // Collapse the index + chunks into one sitemap.xml (must come after sitemap()).
+    singleSitemap(),
     AutoImport({
       imports: [
         "@components/helpers/AstroImage.astro",
