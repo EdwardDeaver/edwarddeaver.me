@@ -50,7 +50,7 @@ export const GET: APIRoute = async ({ site }) => {
     "## Optional",
     "",
     `- [RSS feed](${url("/rss.xml")})`,
-    `- [Sitemap](${url("/sitemap-index.xml")})`,
+    `- [Sitemap](${url("/sitemap.xml")})`,
     "",
   ].join("\n");
 
