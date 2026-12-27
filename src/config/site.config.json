@@ -7,6 +7,7 @@
   },
   "baseURL": "https://edwarddeaver.me",
   "favicon": "/favicon.png",
+  "googleAnalyticsId": "G-TGJZC3FZMX",
   "basePath": "/",
   "trailingSlash": false,
   "logo": {

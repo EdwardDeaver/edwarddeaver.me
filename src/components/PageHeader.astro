@@ -8,16 +8,6 @@ interface Props {
 
 const { title, description, class: className } = Astro.props;
 ---
-<!-- Google tag (gtag.js) -->
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-TGJZC3FZMX"></script>
-<script  is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-TGJZC3FZMX');
-</script>
-
 <section class:list={["pt-12 md:pt-20 pb-10 md:pb-14", className]}>
   <div class="container">
     <div class="max-w-3xl">
