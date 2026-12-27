@@ -45,9 +45,46 @@ Pages instead of failing, and agents just get HTML until the count resets.
 
 ## Test
 
+Ask for a post as markdown, the way an AI agent does, by sending
+`Accept: text/markdown`:
+
 ```sh
-curl -sI -H 'Accept: text/markdown' https://edwarddeaver.me/blog/exploring-webxr/ | grep -i content-type
+curl -s -D - -H 'Accept: text/markdown' https://edwarddeaver.me/blog/exploring-webxr/ | head -15
+```
+
+The Worker answers with the post's `.md` copy. `Content-Location` names the
+file it served, and `Vary: Accept` tells caches that HTML and markdown are
+different responses for the same URL:
+
+```
+HTTP/2 200
+content-type: text/markdown; charset=utf-8
+content-location: /blog/exploring-webxr.md
+vary: Accept
+
+# Exploring WebXR
+
+> Over the last few weeks I have been exploring the free and open source side of WebAR ...
+
+- URL: https://edwarddeaver.me/blog/exploring-webxr/
+- Published: 2023-08-06
+```
+
+The homepage serves `llms.txt` as markdown:
+
+```sh
+curl -sI -H 'Accept: text/markdown' https://edwarddeaver.me/ | grep -iE 'content-(type|location)'
 # content-type: text/markdown; charset=utf-8
+# content-location: /llms.txt
+```
+
+Browsers and other clients that don't ask for markdown still get HTML:
+
+```sh
 curl -sI https://edwarddeaver.me/blog/exploring-webxr/ | grep -i content-type
 # content-type: text/html; charset=utf-8
 ```
+
+If the markdown requests come back as `text/html` with no `content-location`,
+the Worker isn't running on that route: check the routes above in the
+Cloudflare dashboard.
