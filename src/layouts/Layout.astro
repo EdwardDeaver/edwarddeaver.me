@@ -19,7 +19,7 @@ interface Props {
   modifiedTime?: Date;
 }
 
-import { favicon, metadata } from "@config/site.config.json";
+import { favicon, googleAnalyticsId as gaId, metadata } from "@config/site.config.json";
 import { ClientRouter } from "astro:transitions";
 import { shareImageUrl } from "@src/utils/seo";
 
@@ -99,6 +99,17 @@ import "@styles/styles.css";
     {markdownUrl && <link rel="alternate" type="text/markdown" title="Markdown version" href={markdownUrl} />}
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {/* Google Analytics: production builds only, so local dev visits aren't counted. */}
+    {import.meta.env.PROD && gaId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+        {/* Plain inline script (not define:vars) so gtag stays a global function. */}
+        <script
+          is:inline
+          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config",${JSON.stringify(gaId)});`}
+        />
+      </>
+    )}
   </head>
   <body class="flex flex-col min-h-screen">
     <Header />
