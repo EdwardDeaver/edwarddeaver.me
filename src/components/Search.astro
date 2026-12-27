@@ -125,7 +125,7 @@ const isActive = (link: string) =>
       `<div class="search-results grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-y-7 gap-x-4 sm:gap-7 mb-10 pb-10 overflow-x-hidden overflow-y-auto px-1 sm:px-3 -mx-1 sm:-mx-3 border-b border-dark/10 dark:border-[#313846]">` +
       results.map((p) =>
         `<a class="group" title="${esc(p.title)}" href="${BASE}/blog/${esc(p.id)}">` +
-          (p.image ? `<img class="w-full h-auto transition-all duration-300 md:group-hover:scale-[1.02] bg-[#f4f0ed] dark:bg-[#2f3644] aspect-video object-cover" src="${esc(p.image)}" alt="" width="190" height="98" loading="lazy">` : "") +
+          (p.image ? `<img class="w-full h-auto transition-all duration-300 md:group-hover:scale-[1.02] bg-[#f4f0ed] dark:bg-[#2f3644] aspect-video object-cover" src="${esc(p.image)}" alt="${esc(p.title)}" width="190" height="98" loading="lazy">` : "") +
           `<span class="flex items-center gap-x-1 mt-4 mb-1 text-sm">${calendar}${formatDate(new Date(p.date))}</span>` +
           `<p class="sm:text-lg font-primary line-clamp-3 leading-snug group-hover:underline">${esc(p.title)}</p>` +
         `</a>`

@@ -28,7 +28,7 @@ const lg = size === "lg";
       <AstroImage
         class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         src={image}
-        alt=""
+        alt={cleanTitle(title)}
         width={lg ? 960 : 720}
         height={lg ? 600 : 450}
         loading={loading}
